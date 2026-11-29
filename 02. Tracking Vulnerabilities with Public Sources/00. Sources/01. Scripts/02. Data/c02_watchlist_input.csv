@@ -1,0 +1,9 @@
+cve,component,asset,criticality,internet,cvss,epss,kev_added,kev_due,published,fix_date,advisory,status
+CVE-2021-44228,Apache Log4j 2.14.1 in the store application,WEB-01,5,yes,10.0,0.99999,2021-12-10,2021-12-24,2021-12-10,2021-12-06,Apache Log4j security page,Open
+CVE-2024-6387,OpenSSH 1:8.9p1-3ubuntu0.6,WEB-01,5,yes,8.1,0.60503,,,2024-07-01,2024-07-01,USN-6859-1,Open
+CVE-2024-6387,OpenSSH 1:8.9p1-3ubuntu0.10,DB-01,5,no,8.1,0.60503,,,2024-07-01,2024-07-01,USN-6859-1,Reported fixed
+CVE-2026-96951,Windows Server 2022,DC-01,5,no,8.8,0.00976,2026-10-13,2026-10-16,2026-10-13,2026-10-13,Microsoft October 2026 security update,Reported fixed
+CVE-2026-96951,Windows Server 2019,FS-01,4,no,8.8,0.00976,2026-10-13,2026-10-16,2026-10-13,2026-10-13,Microsoft October 2026 security update,Open
+CVE-2026-96951,Windows 11 (18 workstations),WS,3,no,8.8,0.00976,2026-10-13,2026-10-16,2026-10-13,2026-10-13,Microsoft October 2026 security update,Reported fixed
+CVE-2026-96951,Windows 10 22H2 without ESU,WH-PC,3,no,8.8,0.00976,2026-10-13,2026-10-16,2026-10-13,,No update for this device,Open - no vendor fix
+CVE-2026-124194,Microsoft 365 Apps (Outlook),WS,3,no,6.5,0.01042,2026-11-10,2026-11-24,2026-11-10,2026-11-10,Microsoft November 2026 Office update,Open

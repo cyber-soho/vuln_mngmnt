@@ -1,0 +1,6 @@
+﻿Example,Script,Result file,Lab 1 Part 01,Later
+Example 1 — CVE fact card,c02_ex1_cve_fact_card.py,out/c02_ex1_fact_cards.csv,Task 2 — CVE fact cards,"Watch list columns (Ex. 5); report appendix (Days 10, 14)"
+Example 2 — CVSS calculator,c02_ex2_cvss_calculator.py,out/c02_ex2_cvss_results.csv,Tasks 2 and 6 — scores with vector and source,Lab 2: compare with the scanner's scores
+Example 3 — vendor fix check,c02_ex3_vendor_fix_check.sh,out/c02_ex3_fix_check.csv,"Task 3 — advisories, fixed vs installed",Day 4 scans: explain false positives (backporting)
+Example 4 — feed triage,c02_ex4_feed_triage.sh,out/c02_ex4_triage_log.csv,"Task 4 — feeds and triage log, Dec. 1–5",Weekly watch routine for the rest of the course
+Example 5 — watch list,c02_ex5_watch_list.ps1,out/c02_ex5_watch_list.csv,"Tasks 5 and 6 — KEV, EPSS, watch list v1",Lab 1 Part 03 (Dec. 5): compare with the scan findings; Lab 3

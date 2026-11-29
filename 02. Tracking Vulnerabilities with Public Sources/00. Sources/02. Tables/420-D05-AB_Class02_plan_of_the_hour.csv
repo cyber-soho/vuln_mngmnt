@@ -1,0 +1,8 @@
+﻿Time,Part,What it covers
+0:00–0:04,Overview,"The FACT, the plan, the goals, the legal notice"
+0:04–0:15,Lesson 1 — The CVE identifier and the CVE record,"One vulnerability, one name: the CVE Program, its CNAs, and what a CVE record contains"
+0:15–0:27,"Lesson 2 — What the NVD adds: CVSS, CWE and CPE","Severity, weakness and product names — and how the NVD changed on April 15, 2026"
+0:27–0:38,Lesson 3 — Vendor advisories and bulletins,"Where the fix is written: Microsoft, Linux distributions, open-source projects — and why a version number can mislead"
+0:38–0:49,"Lesson 4 — Security newsletters, feeds and the catalogs of exploited vulnerabilities","Cyber Centre alerts, RSS feeds, CISA's KEV catalog and FIRST's EPSS — receiving the news instead of searching for it"
+0:49–0:58,Lesson 5 — Tracking: from a CVE to a decision,"The watch list, the vulnerability timeline, priorities and due dates — the deliverable of Lab 1 Part 01"
+0:58–1:00,Lab 1 Part 01 — summary,"The six tasks, the deliverables and the due date; the lab guide comes at 7:40 p.m."

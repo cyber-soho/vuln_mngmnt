@@ -1,0 +1,8 @@
+date;source;id;title;decision;keyword;assets
+2026-11-25;Cyber Centre;AV26-1205;Adobe security advisory (AV26-1205);READ;Adobe;WS
+2026-11-24;Cyber Centre;AV26-1201;Google security advisory (AV26-1201);READ;Google;WS
+2026-11-23;Cyber Centre;AV26-1194;Apache security advisory (AV26-1194);READ;Apache;WEB-01
+2026-11-23;Cyber Centre;AV26-1193;Synology security advisory (AV26-1193);READ;Synology;NAS-01
+2026-11-26;Ubuntu;USN-9016-2;USN-9016-2: Apache HTTP Server regression;READ;Apache;WEB-01
+2026-11-26;Ubuntu;USN-9190-2;USN-9190-2: Linux kernel (HWE) vulnerabilities;READ;Linux kernel;WEB-01 DB-01
+2026-11-26;Ubuntu;USN-9207-1;USN-9207-1: Apache Commons BCEL vulnerability;READ;Apache;WEB-01

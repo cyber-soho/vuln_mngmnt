@@ -1,0 +1,26 @@
+cveID,vendorProject,product,vulnerabilityName,dateAdded,dueDate,knownRansomwareCampaignUse,forensicTriage,cwes
+CVE-2026-136716,Drupal,Core,Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability,2026-11-27,2026-11-30,Unknown,Yes,CWE-754
+CVE-2026-129243,OSGeo,GeoServer,OSGeo GeoServer Incorrect Authorization Vulnerability,2026-11-27,2026-11-30,Unknown,No,CWE-863
+CVE-2026-120705,OSGeo,GeoServer,OSGeo GeoServer XML Injection Vulnerability,2026-11-27,2026-11-30,Unknown,No,CWE-91 CWE-611 CWE-918
+CVE-2026-133469,Vates,Xen Orchestra,Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability,2026-11-25,2026-11-28,Unknown,Yes,CWE-287 CWE-1287
+CVE-2026-133324,Mitel,MiCollab,Mitel MiCollab Not Failing Securely Vulnerability,2026-11-25,2026-11-28,Unknown,No,CWE-636
+CVE-2026-133323,Mitel,MiCollab,Mitel MiCollab OS Command Injection Vulnerability,2026-11-25,2026-11-28,Unknown,Yes,CWE-78
+CVE-2026-133311,Mitel,MiCollab,Mitel MiCollab Weak Authentication Vulnerability,2026-11-25,2026-12-09,Unknown,No,CWE-1390
+CVE-2026-133303,Mitel,MiCollab,Mitel MiCollab XML Injection Vulnerability,2026-11-25,2026-11-28,Unknown,Yes,CWE-91
+CVE-2026-133275,Mitel,MiCollab,Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability,2026-11-25,2026-11-28,Unknown,No,CWE-434
+CVE-2026-103406,Hewlett Packard Enterprise (HPE),Juniper Session Smart Conductor and Session Smart Router,Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability,2026-11-25,2026-11-28,Unknown,Yes,CWE-78
+CVE-2025-41450,Danfoss,AK-SM 800A Series,Danfoss AK-SM 800A Series Improper Authentication Vulnerability,2026-11-25,2026-12-09,Unknown,No,CWE-305
+CVE-2023-25915,Danfoss,AK-SM 800A Series,Danfoss AK-SM 800A Series Improper Input Validation Vulnerability,2026-11-25,2026-11-28,Unknown,Yes,CWE-20
+CVE-2023-25914,Danfoss,AK-SM 800A Series,Danfoss AK-SM 800A Series Path Traversal Vulnerability,2026-11-25,2026-11-28,Unknown,Yes,CWE-22
+CVE-2026-132224,Optimizely,Web Experimentation,Optimizely Web Experimentation External Control of Critical State Data Vulnerability,2026-11-24,2026-11-27,Unknown,Yes,CWE-642
+CVE-2026-132165,Drupal,Core,Drupal Core Remote Code Execution Vulnerability,2026-11-24,2026-11-27,Unknown,Yes,CWE-636
+CVE-2026-131914,Idunno,AntiCsrf,Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability,2026-11-24,2026-11-27,Unknown,Yes,CWE-502
+CVE-2026-124194,Microsoft,Office,Microsoft Office Outlook Missing User Interaction for Potentially Unsafe Action Vulnerability,2026-11-10,2026-11-24,Unknown,No,CWE-356
+CVE-2026-96951,Microsoft,Windows,Microsoft Windows Command Injection Vulnerability,2026-10-13,2026-10-16,Unknown,Yes,CWE-77
+CVE-2025-53770,Microsoft,SharePoint,Microsoft SharePoint Deserialization of Untrusted Data Vulnerability,2025-07-20,2025-07-21,Known,No,CWE-502
+CVE-2024-3400,Palo Alto Networks,PAN-OS,Palo Alto Networks PAN-OS Command Injection Vulnerability,2024-04-12,2024-04-19,Known,No,CWE-20 CWE-77
+CVE-2023-34362,Progress,MOVEit Transfer,Progress MOVEit Transfer SQL Injection Vulnerability,2023-06-02,2023-06-23,Known,No,CWE-89
+CVE-2021-45046,Apache,Log4j2,Apache Log4j2 Deserialization of Untrusted Data Vulnerability,2023-05-01,2023-05-22,Known,No,CWE-917
+CVE-2014-0160,OpenSSL,OpenSSL,OpenSSL Information Disclosure Vulnerability,2022-05-04,2022-05-25,Unknown,No,CWE-125
+CVE-2017-0144,Microsoft,SMBv1,Microsoft SMBv1 Remote Code Execution Vulnerability,2022-02-10,2022-08-10,Known,No,CWE-20
+CVE-2021-44228,Apache,Log4j2,Apache Log4j2 Remote Code Execution Vulnerability,2021-12-10,2021-12-24,Known,No,CWE-20 CWE-400 CWE-502

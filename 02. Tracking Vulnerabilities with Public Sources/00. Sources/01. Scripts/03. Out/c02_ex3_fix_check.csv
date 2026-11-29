@@ -1,0 +1,6 @@
+host;component;installed;cve;fixed_version;advisory;status
+WEB-01;openssh-server;1:8.9p1-3ubuntu0.6;CVE-2024-6387;1:8.9p1-3ubuntu0.10;USN-6859-1 (Ubuntu 22.04 LTS);VULNERABLE
+WEB-01;log4j-core;2.14.1;CVE-2021-44228;2.15.0;Apache Log4j security page (Java 8 and later);VULNERABLE
+WEB-01;log4j-core;2.14.1;CVE-2021-45046;2.16.0;Apache Log4j security page (Java 8 and later);VULNERABLE
+WEB-01;log4j-core;2.14.1;CVE-2021-45105;2.17.0;Apache Log4j security page (Java 8 and later);VULNERABLE
+DB-01;openssh-server;1:8.9p1-3ubuntu0.10;CVE-2024-6387;1:8.9p1-3ubuntu0.10;USN-6859-1 (Ubuntu 22.04 LTS);FIXED

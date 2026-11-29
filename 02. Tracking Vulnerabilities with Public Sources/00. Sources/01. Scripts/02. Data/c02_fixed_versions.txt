@@ -1,0 +1,5 @@
+cve;component;fixed_version;advisory
+CVE-2024-6387;openssh-server;1:8.9p1-3ubuntu0.10;USN-6859-1 (Ubuntu 22.04 LTS)
+CVE-2021-44228;log4j-core;2.15.0;Apache Log4j security page (Java 8 and later)
+CVE-2021-45046;log4j-core;2.16.0;Apache Log4j security page (Java 8 and later)
+CVE-2021-45105;log4j-core;2.17.0;Apache Log4j security page (Java 8 and later)

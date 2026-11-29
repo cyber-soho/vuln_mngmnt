@@ -1,0 +1,11 @@
+keyword;assets
+Apache;WEB-01
+Log4j;WEB-01
+OpenSSH;WEB-01 DB-01
+Linux kernel;WEB-01 DB-01
+MySQL;DB-01
+Microsoft;DC-01 FS-01 WS WH-PC
+Windows;DC-01 FS-01 WS WH-PC
+Adobe;WS
+Google;WS
+Synology;NAS-01

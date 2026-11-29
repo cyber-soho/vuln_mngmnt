@@ -1,0 +1,6 @@
+﻿Text,Valid?,Why
+CVE-2021-44228,Yes,"prefix, 4-digit year, 5-digit sequence"
+CVE-2026-136716,Yes,a sequence can have more than 4 digits
+CVE-21-44228,No,the year must have 4 digits
+cve-2024-6387,No,the official prefix is upper-case CVE (many tools accept lower case)
+CVE-2024-638,No,the sequence needs 4 or more digits
