@@ -1,0 +1,10 @@
+task,scanner,start,end,verdict,problems
+T1,Nessus,2026-12-05 09:02,2026-12-05 09:31,OK,
+T2,Nessus,2026-12-05 09:05,2026-12-05 09:48,OK,
+T2,Greenbone,2026-12-05 09:50,2026-12-05 10:36,OK,
+T3,Nessus,2026-12-05 09:35,2026-12-05 11:02,OK,
+T3,Greenbone,2026-12-05 11:05,2026-12-05 12:41,CHECK,ended 11 min after the window (12:30)
+T4,Nessus,2026-12-05 10:00,2026-12-05 10:58,CHECK,login failed on WS-02
+T5,Nessus,2026-12-05 10:15,2026-12-05 10:39,CHECK,1 of 2 hosts not scanned
+T6,Nessus,2026-12-05 11:10,2026-12-05 11:21,OK,
+T3-R,Nessus,2026-12-06 02:00,2026-12-06 02:40,NOT ALLOWED,outside 08:00-22:00; inside the NAS-01 backup window 01:00-04:00

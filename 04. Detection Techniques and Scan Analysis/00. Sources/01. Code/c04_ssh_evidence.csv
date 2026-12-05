@@ -1,0 +1,5 @@
+host,ip,banner,package,scanner_flag
+WEB-01,10.50.10.20,SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.6,1:8.9p1-3ubuntu0.6,yes
+DB-01,10.50.20.21,SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.13,1:8.9p1-3ubuntu0.13,yes
+NAS-01,10.50.20.30,SSH-2.0-OpenSSH_8.4,,no
+FW-01,10.50.20.1,SSH-2.0-OpenSSH_9.0,,yes

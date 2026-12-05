@@ -1,0 +1,199 @@
+<!-- ===================================================================================== -->
+<!-- c04_ex4_finding_map.html - 420-D05-AB Vulnerability Management - Class 4 - Example 4   -->
+<!-- TASK: join every finding of AmberLoon's register to its asset, its network segment, its -->
+<!--       service (port), its owner and its criticality; show who can see it (network scan,  -->
+<!--       scan with login, or another tool); draw the map and export it as a CSV file.        -->
+<!-- LECTURE: Lesson 4 - Mapping vulnerabilities to assets and services; cloud scanners.       -->
+<!-- USED LATER: Lab 2, Day 5 (risk needs criticality and exposure per finding); Integrative  -->
+<!--       Project report, Day 10 ("affected assets and services"); Lab 1 Part 03 (F-03, F-04, -->
+<!--       F-12: the tool that can see them).                                                  -->
+<!-- LEGAL: works offline on fictional data - Cyber.SoHo Legal Notice v2.0, sections 6 and 7:  -->
+<!--        https://cyber-soho.github.io/prevmon/00.01.%20cyber.soho%20-%20legal.html          -->
+<!-- RUN: open the file in any recent browser (Firefox, Chrome, Edge); no Internet needed.     -->
+<!-- ===================================================================================== -->
+<!-- The document type tells the browser to use standards mode, so the layout is predictable. -->
+<!DOCTYPE html>
+<!-- The root element; lang="en" lets screen readers read the page as English. -->
+<html lang="en">
+<!-- The head holds the character set, the title and the styles; nothing in it is drawn. -->
+<head>
+<!-- UTF-8 lets the page show arrows and accents without encoding errors. -->
+<meta charset="utf-8">
+<!-- The title appears in the browser tab. -->
+<title>AmberLoon - finding-to-asset map (Class 4, Example 4)</title>
+<!-- The style block holds the light theme of the page. -->
+<style>
+/* Page: system font, warm paper background, dark ink. */
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:16px;background:#FAF7F2;color:#1C1917}
+/* Title in the course's deep teal. */
+h1{font-size:20px;color:#0A5F5E;margin:0 0 8px}
+/* Buttons: white with a teal border, the main one filled. */
+button{font:inherit;font-size:14px;border:1px solid #0E7C7B;background:#fff;color:#0A5F5E;border-radius:6px;padding:6px 12px;margin-right:6px;cursor:pointer}
+/* The map takes the full width and keeps its proportions. */
+svg{width:100%;height:auto;background:#fff;border:1px solid #E7E2D8;border-radius:10px;margin-top:10px}
+/* The execution window: monospaced text, scrolls when it is full. */
+pre{background:#fffdf9;border:1px solid #E7E2D8;border-radius:8px;padding:10px;height:220px;overflow:auto;font-size:12.5px}
+/* The end of the style block: the next line closes it. */
+</style>
+<!-- The end of the head. -->
+</head>
+<!-- The body holds what is drawn on the screen. -->
+<body>
+<!-- The heading states what the page does. -->
+<h1>AmberLoon Outfitters Inc. - where is each finding, and who can see it?</h1>
+<!-- The control bar: start or pause, one step, restart, export. -->
+<div><button id="go">Start</button><button id="step">Step</button><button id="reset">Restart</button><button id="csv">Export CSV</button></div>
+<!-- The map is a scalable vector drawing that the script fills step by step. -->
+<svg id="map" viewBox="0 0 1200 520" role="img" aria-label="Finding-to-asset map"></svg>
+<!-- The execution window where every step writes one line. -->
+<pre id="log"></pre>
+<!-- The script holds the data and the logic. -->
+<script>
+// Network segments of AmberLoon, left to right, with the x position of their column on the map.
+const SEGMENTS = [["Internet / edge", 20], ["DMZ", 215], ["Servers", 410], ["Office", 605], ["Warehouse", 800], ["Cloud", 995]];
+// The asset inventory of Class 1: id, address, segment, role, exposure, criticality (1-5), owner.
+const ASSETS = [
+// FW-01: the firewall; its public address 203.0.113.10 is on the Internet side; criticality 5.
+["FW-01", "203.0.113.10 / 10.50.20.1", "Internet / edge", "firewall and remote access", "Internet-facing", 5, "IT administrator"],
+// WEB-01: the online store in the DMZ; Internet-facing; criticality 5.
+["WEB-01", "10.50.10.20", "DMZ", "online store", "Internet-facing", 5, "E-commerce lead"],
+// DB-01: the customer and order database on the server network; criticality 5.
+["DB-01", "10.50.20.21", "Servers", "customer and order database", "internal", 5, "IT administrator"],
+// DC-01: the domain controller (accounts and authentication); criticality 5.
+["DC-01", "10.50.20.10", "Servers", "accounts and authentication", "internal", 5, "IT administrator"],
+// FS-01: the file server of finance and human resources; criticality 4.
+["FS-01", "10.50.20.15", "Servers", "file server", "internal (see F-07)", 4, "IT administrator"],
+// NAS-01: the backup storage; criticality 4.
+["NAS-01", "10.50.20.30", "Servers", "backups", "internal", 4, "IT administrator"],
+// PRN-01: the multifunction printer; criticality 2.
+["PRN-01", "10.50.30.50", "Office", "printing and scanning", "internal", 2, "Office manager"],
+// WS: the office workstations (WS-01 to WS-03 designated); criticality 3.
+["WS", "10.50.30.101-103", "Office", "office work", "internal", 3, "IT technician"],
+// WH-PC: the warehouse computers (WH-PC-01 and -02 designated); criticality 3.
+["WH-PC", "10.50.40.11-12", "Warehouse", "shipping labels and stock", "internal", 3, "Warehouse supervisor"],
+// CLOUD-S3: the cloud storage bucket; reachable from the Internet; criticality 4.
+["CLOUD-S3", "(cloud service)", "Cloud", "product images, order exports", "Internet (cloud)", 4, "E-commerce lead"]];
+// The findings register after Lessons 2 and 3: id, asset, port/service, title, score, who can see it, status.
+const FINDINGS = [
+// F-01: Log4j inside the store's Java application; found only with the SSH login (local file check).
+["F-01", "WEB-01", "443/tcp https", "Log4j 2.14.1 - CVE-2021-44228", 10.0, "scan with login", "open"],
+// F-02: OpenSSH package older than the fixed one (Example 3: true positive).
+["F-02", "WEB-01", "22/tcp ssh", "OpenSSH 8.9p1 - CVE-2024-6387", 8.1, "scan with login", "open"],
+// F-03: SQL injection in a plug-in of the store: needs a web application test.
+["F-03", "WEB-01", "443/tcp https", "plug-in with SQL injection", 9.8, "other tool: web application test", "open"],
+// F-04: the portal shows another customer's order: a logic flaw found by manual testing.
+["F-04", "WEB-01", "443/tcp https", "portal shows another customer's order", 0, "other tool: manual application test", "open"],
+// F-05: the Linux kernel of DB-01 is behind (package check with login).
+["F-05", "DB-01", "(operating system)", "Linux kernel behind", 7.8, "scan with login", "open"],
+// N-05: the banner check on DB-01 was a false positive (Example 3: fix backported).
+["N-05", "DB-01", "22/tcp ssh", "OpenSSH banner check - CVE-2024-6387", 8.1, "network scan", "false positive"],
+// N-03: TCP timestamps on DB-01 (low).
+["N-03", "DB-01", "(TCP stack)", "TCP timestamps", 2.6, "network scan", "open"],
+// N-02: DC-01 accepts deprecated TLS versions on Remote Desktop.
+["N-02", "DC-01", "3389/tcp rdp", "deprecated TLS 1.0 / 1.1 accepted", 4.3, "network scan", "open"],
+// F-06: FS-01 is missing a cumulative update (registry check with login).
+["F-06", "FS-01", "(operating system)", "missing cumulative update", 8.8, "scan with login", "open"],
+// F-07: Remote Desktop of FS-01 published on the Internet by a rule of FW-01 (seen from outside).
+["F-07", "FS-01", "3389/tcp rdp via 203.0.113.10", "Remote Desktop exposed by FW-01", 8.0, "network scan (external position)", "open"],
+// N-01: SMB signing not required on FS-01.
+["N-01", "FS-01", "445/tcp smb", "SMB signing not required", 5.3, "network scan", "open"],
+// F-08: NAS-01 runs an old DSM firmware (seen from the web banner).
+["F-08", "NAS-01", "5001/tcp https (DSM)", "old firmware", 6.5, "network scan", "open"],
+// N-04: TCP timestamps on NAS-01 (low).
+["N-04", "NAS-01", "(TCP stack)", "TCP timestamps", 2.6, "network scan", "open"],
+// N-06: OpenSSH 9.0 banner on FW-01: in the affected range, no package data (Example 3: unconfirmed).
+["N-06", "FW-01", "22/tcp ssh", "OpenSSH 9.0 banner - CVE-2024-6387", 8.1, "network scan", "unconfirmed"],
+// F-09: the printer still accepts the vendor's default password.
+["F-09", "PRN-01", "80/tcp http (admin)", "default password", 5.3, "network scan", "open"],
+// F-11: an old PDF reader on the workstations (no port: needs a login; WS-02 failed in T4).
+["F-11", "WS", "(installed software)", "old PDF reader", 0, "scan with login", "incomplete (WS-02)"],
+// F-10: Windows 10 past end of support on the warehouse PCs (WH-PC-02 not scanned in T5).
+["F-10", "WH-PC", "(operating system)", "Windows 10 past end of support", 10.0, "scan with login", "incomplete (WH-PC-02)"],
+// F-12: the public bucket: invisible to network scanners; the cloud provider's tools report it.
+["F-12", "CLOUD-S3", "(storage service)", "public bucket", 7.5, "other tool: cloud provider (AWS Security Hub CSPM)", "open"]];
+// The colour of a finding follows FIRST's CVSS v3.1 bands; 0 means "no score yet".
+function colour(s) { return s >= 9 ? "#9b1c1c" : s >= 7 ? "#d03b3b" : s >= 4 ? "#E0A106" : s > 0 ? "#0d8a6a" : "#6B6560"; }
+// Short cuts to the map, the log and the result rows.
+const map = document.getElementById("map"), log = document.getElementById("log"), rows = [];
+// The position of the next free line inside each asset box.
+const slot = {};
+// A small helper that adds an SVG element with its attributes and optional text.
+function add(tag, attrs, text) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; map.appendChild(e); return e; }
+// Draw the empty map: one column per segment and one box per asset.
+function drawBase() {
+  // Remove everything that was drawn before (useful after Restart).
+  map.innerHTML = "";
+  // Draw each segment column with its name.
+  SEGMENTS.forEach(([name, x]) => { add("rect", {x: x, y: 10, width: 185, height: 500, rx: 10, fill: "#E4F2F1"}); add("text", {x: x + 92, y: 32, "text-anchor": "middle", "font-size": 14, "font-weight": "bold", fill: "#0A5F5E"}, name); });
+  // The next free vertical position in each segment column (boxes are stacked from the top).
+  const top = {};
+  // Draw each asset box inside its column; its height grows with its number of findings.
+  ASSETS.forEach(([id, ip, seg, role, exp, crit]) => {
+    // The x position of the column, plus a small margin.
+    const x = SEGMENTS.find(s => s[0] === seg)[1] + 8;
+    // The y position: the first free position of the column (46 under the column title).
+    const y = top[seg] || 46;
+    // The height: 46 for the title lines, plus 16 for each finding of this asset.
+    const h = 46 + 16 * FINDINGS.filter(f => f[1] === id).length;
+    // Reserve the space of this box plus a 10-pixel gap for the next box of the column.
+    top[seg] = y + h + 10;
+    // Draw the white box with a teal border.
+    add("rect", {x: x, y: y, width: 169, height: h, rx: 8, fill: "#fff", stroke: "#0E7C7B"});
+    // Write the asset's name and criticality, then its address.
+    add("text", {x: x + 8, y: y + 18, "font-size": 13, "font-weight": "bold"}, id + "  (criticality " + crit + ")"); add("text", {x: x + 8, y: y + 33, "font-size": 10.5, fill: "#6B6560"}, ip);
+    // Remember where the first finding of this asset will be written.
+    slot[id] = {x: x + 8, y: y + 52};
+  });
+}
+// Turn one finding into a result row and draw it on the map; returns the log line.
+function place(f) {
+  // Unpack the finding's fields into named variables.
+  const [id, assetId, service, title, score, seenBy, status] = f;
+  // Find the asset of the finding in the inventory.
+  const a = ASSETS.find(x => x[0] === assetId);
+  // Keep one complete row for the CSV export.
+  rows.push([id, assetId, a[1], a[2], service, title, score, a[6], a[5], a[4], seenBy, status]);
+  // Read the next free line of the asset box.
+  const p = slot[assetId];
+  // A grey, struck-through chip for a false positive; a coloured chip otherwise.
+  add("rect", {x: p.x, y: p.y - 11, width: 34, height: 15, rx: 4, fill: status === "false positive" ? "#cfc8bf" : colour(score), stroke: seenBy.startsWith("other") ? "#1C1917" : "none", "stroke-dasharray": "3 2"});
+  // Write the finding's ID on the chip and its title next to it.
+  add("text", {x: p.x + 3, y: p.y, "font-size": 10, fill: "#fff", "font-weight": "bold"}, id); add("text", {x: p.x + 38, y: p.y, "font-size": 9.5, "text-decoration": status === "false positive" ? "line-through" : "none"}, title.length > 24 ? title.slice(0, 23) + "..." : title);
+  // Move the free line of this asset down for the next finding.
+  p.y += 16;
+  // Return the sentence that the execution window shows for this step.
+  return `${id} -> ${assetId} (${a[2]}, criticality ${a[5]}, ${a[4]}) - ${service} - owner: ${a[6]} - seen by: ${seenBy} - ${status}`;
+}
+// The list of steps: load the inventory, load the register, place each finding, summarize.
+let steps = [], i = 0, timer = null;
+// Build the steps again from the start (used at load time and by Restart).
+function build() {
+  // Empty the result rows, the log and the step pointer, then draw the empty map.
+  rows.length = 0; log.textContent = ""; i = 0; drawBase();
+  // Step 1 reads the inventory; step 2 reads the register.
+  steps = [() => `Loaded ${ASSETS.length} assets from the inventory of Class 1.`, () => `Loaded ${FINDINGS.length} findings from the register (Lessons 2 and 3).`];
+  // One step per finding.
+  FINDINGS.forEach(f => steps.push(() => place(f)));
+  // The last step counts the findings by "who can see it" and by status.
+  steps.push(() => { const c = k => rows.filter(r => r[10].startsWith(k)).length; return `Summary: network scan ${c("network")} - scan with login ${c("scan with login")} - other tool ${c("other")} - false positive ${rows.filter(r => r[11] === "false positive").length} - unconfirmed ${rows.filter(r => r[11] === "unconfirmed").length} - incomplete ${rows.filter(r => r[11].startsWith("incomplete")).length}`; });
+}
+// Run one step: execute it, write its line in the window and scroll to the bottom.
+function one() { if (i >= steps.length) { pause(); return; } log.textContent += `[${String(i + 1).padStart(2, "0")}] ` + steps[i++]() + "\n"; log.scrollTop = log.scrollHeight; }
+// Pause: stop the timer and show "Start" again; the next start continues from step i.
+function pause() { clearInterval(timer); timer = null; document.getElementById("go").textContent = "Start"; }
+// Start or pause, depending on whether the timer is running.
+document.getElementById("go").onclick = () => { if (timer) { pause(); } else { timer = setInterval(one, 700); document.getElementById("go").textContent = "Pause"; } };
+// Step runs exactly one step (after a pause).
+document.getElementById("step").onclick = () => { pause(); one(); };
+// Restart clears everything and rebuilds the steps.
+document.getElementById("reset").onclick = () => { pause(); build(); };
+// Export writes the result rows as c04_asset_finding_map.csv (only the steps already run).
+document.getElementById("csv").onclick = () => { const head = ["id", "asset", "address", "segment", "service", "title", "score", "owner", "criticality", "exposure", "seen_by", "status"]; const text = [head].concat(rows).map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"})); a.download = "c04_asset_finding_map.csv"; a.click(); };
+// Prepare the steps and draw the empty map as soon as the page loads.
+build();
+// The end of the script: the next line closes it.
+</script>
+<!-- The end of the body. -->
+</body>
+<!-- The end of the document. -->
+</html>

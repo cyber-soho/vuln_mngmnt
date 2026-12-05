@@ -1,0 +1,5 @@
+host,ip,upstream,package,scanner_flag,verdict,outcome
+WEB-01,10.50.10.20,8.9p1,1:8.9p1-3ubuntu0.6,yes,affected - package older than 1:8.9p1-3ubuntu0.10,TRUE POSITIVE
+DB-01,10.50.20.21,8.9p1,1:8.9p1-3ubuntu0.13,yes,not affected - fix backported in package 1:8.9p1-3ubuntu0.13,FALSE POSITIVE
+NAS-01,10.50.20.30,8.4,none,no,not affected - version outside the affected range,TRUE NEGATIVE
+FW-01,10.50.20.1,9.0,none,yes,unconfirmed - no package data; check the vendor advisory,UNCONFIRMED

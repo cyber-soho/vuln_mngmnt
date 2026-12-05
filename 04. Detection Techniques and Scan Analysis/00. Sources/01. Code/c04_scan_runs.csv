@@ -1,0 +1,10 @@
+task,scanner,start,end,status,hosts_targeted,hosts_scanned,logins_expected,logins_ok,login_failed,note
+T1,Nessus,2026-12-05 09:02,2026-12-05 09:31,completed,1,1,0,0,,external position 198.51.100.25
+T2,Nessus,2026-12-05 09:05,2026-12-05 09:48,completed,1,1,1,1,,WEB-01 with SSH login
+T2,Greenbone,2026-12-05 09:50,2026-12-05 10:36,completed,1,1,1,1,,WEB-01 with SSH login
+T3,Nessus,2026-12-05 09:35,2026-12-05 11:02,completed,5,5,3,3,,DC-01 FS-01 DB-01 with login
+T3,Greenbone,2026-12-05 11:05,2026-12-05 12:41,completed,5,5,3,3,,DC-01 FS-01 DB-01 with login
+T4,Nessus,2026-12-05 10:00,2026-12-05 10:58,completed,3,3,3,2,WS-02,WS-01 to WS-03 with SMB login
+T5,Nessus,2026-12-05 10:15,2026-12-05 10:39,completed,2,1,2,1,,WH-PC-02 did not answer
+T6,Nessus,2026-12-05 11:10,2026-12-05 11:21,completed,1,1,0,0,,safe checks - one host at a time
+T3-R,Nessus,2026-12-06 02:00,2026-12-06 02:40,planned,1,0,0,0,,re-scan of NAS-01
