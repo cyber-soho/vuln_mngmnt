@@ -1,0 +1,11 @@
+host,zone,port,service,findings,needed_by,inventory
+FW-01,Edge,22,ssh-management,N-06,Admin,internet
+WEB-01,DMZ,443,https-store,F-01 F-03 F-04,Internet,internet
+WEB-01,DMZ,22,ssh,F-02,Admin,internet
+DB-01,Servers,3306,mysql,-,DMZ,internal
+DB-01,Servers,22,ssh,F-05 N-03,Admin,internal
+FS-01,Servers,3389,rdp,F-07,Admin,internal
+FS-01,Servers,445,smb,N-01,Office,internal
+DC-01,Servers,636,ldaps,N-02,Office,internal
+NAS-01,Servers,443,admin-web,F-08 N-04,Admin,internal
+PRN-01,Office,443,admin-web,F-09,Admin,internal
