@@ -1,0 +1,37 @@
+LOAD | 12 rules | 15 services | 6 approved changes
+PATH | Internet -> FW-01:22 ssh-management | R1 | EXTRA
+PATH | Internet -> WEB-01:443 https-store | R2 | needed
+PATH | Internet -> WEB-01:22 ssh | R4 | EXTRA
+PATH | Warehouse -> DB-01:3306 mysql | R9 | EXTRA
+PATH | DMZ -> DB-01:3306 mysql | R5 | needed
+PATH | Warehouse -> DB-01:8443 stocksync-api | R9 | needed
+PATH | Warehouse -> DB-01:22 ssh | R9 | EXTRA
+PATH | DMZ -> DB-01:22 ssh | R6 | EXTRA
+PATH | Internet -> FS-01:3389 rdp | R3 | EXTRA
+PATH | Warehouse -> FS-01:3389 rdp | R9 | EXTRA
+PATH | Warehouse -> FS-01:445 smb | R9 | EXTRA
+PATH | Office -> FS-01:445 smb | R7 | needed
+PATH | Warehouse -> DC-01:636 ldaps | R9 | EXTRA
+PATH | Office -> DC-01:636 ldaps | R7 | needed
+PATH | Warehouse -> DC-01:53 dns | R9 | needed
+PATH | Office -> DC-01:53 dns | R7 | needed
+PATH | Warehouse -> DC-01:88 kerberos | R9 | needed
+PATH | Office -> DC-01:88 kerberos | R7 | needed
+PATH | Warehouse -> DC-01:389 ldap | R9 | needed
+PATH | Office -> DC-01:389 ldap | R7 | needed
+PATH | Warehouse -> NAS-01:443 admin-web | R9 | EXTRA
+PATH | Office -> PRN-01:443 admin-web | R8 | EXTRA
+PATH | Office -> PRN-01:9100 raw-printing | R8 | needed
+BEFORE | published to the Internet: 4 | extra paths: 11 | warehouse reaches: 10 service ports | +1 context: F-05 F-08 N-01 N-02 N-03 N-04
+CHANGE | 1 | remove R1 | N-06 | CHG-2026-201 | published 3 | extra 10 | warehouse 10
+CHANGE | 2 | remove R3 | F-07 | CHG-2026-202 | published 2 | extra 9 | warehouse 10
+CHANGE | 3 | remove R4 | F-02 | CHG-2026-203 | published 1 | extra 8 | warehouse 10
+CHANGE | 4 | remove R6 | F-05 N-03 | CHG-2026-204 | published 1 | extra 7 | warehouse 10
+CHANGE | 5 | narrow R8: port 80|443|9100 -> 9100 | F-09 | CHG-2026-205 | published 1 | extra 6 | warehouse 10
+CHANGE | 6 | replace R9 -> R9a, R9b, R9c | F-10 | CHG-2026-206 | published 1 | extra 0 | warehouse 4
+KEEP | Warehouse -> DB-01:8443 stocksync-api | R9a | needed
+KEEP | Warehouse -> DC-01:53 dns | R9b | needed
+KEEP | Warehouse -> DC-01:88 kerberos | R9b | needed
+KEEP | Warehouse -> DC-01:389 ldap | R9b | needed
+CONTEXT | +1 before: F-05 F-08 N-01 N-02 N-03 N-04 | +1 after: none
+SAVED | out/fw01_rules_after.csv (10 rules) | out/c05_exposure_after.csv | out/c09_isolation_steps.csv | extra paths now 0

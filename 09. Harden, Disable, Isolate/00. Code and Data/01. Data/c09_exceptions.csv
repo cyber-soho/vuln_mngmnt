@@ -1,0 +1,2 @@
+id,host,check,owner,reason,compensating,approved,expires
+EX-UPD-01,DB-01,UPD-01,Head of E-commerce,Change freeze Dec. 19 2026 - Jan. 4 2027: no automatic installations on DB-01,Daily check of Ubuntu Security Notices + emergency change procedure,2026-12-16,2027-01-05

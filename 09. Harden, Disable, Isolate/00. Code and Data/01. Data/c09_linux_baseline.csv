@@ -1,0 +1,15 @@
+id,area,setting,file,key,op,expected,default,why,fix
+SSH-01,SSH,Root cannot log in over SSH,sshd_config,PermitRootLogin,eq,no,prohibit-password,Attackers try the root account first; named accounts show who logged in,PermitRootLogin no
+SSH-02,SSH,SSH logins with keys only (no passwords),sshd_config,PasswordAuthentication,eq,no,yes,Passwords can be guessed; private keys cannot,PasswordAuthentication no
+SSH-03,SSH,At most 4 authentication attempts per connection,sshd_config,MaxAuthTries,le,4,6,Slows down password guessing,MaxAuthTries 4
+SSH-04,SSH,Login must finish within 60 seconds,sshd_config,LoginGraceTime,le,60,120,Unfinished logins keep resources busy,LoginGraceTime 30
+SSH-05,SSH,No X11 (graphical) forwarding,sshd_config,X11Forwarding,eq,no,no,A database server needs no graphical sessions,X11Forwarding no
+NET-01,Kernel network,The server does not route packets,sysctl.conf,net.ipv4.ip_forward,eq,0,0,Only routers and firewalls forward packets,net.ipv4.ip_forward = 0
+NET-02,Kernel network,ICMP redirects are ignored,sysctl.conf,net.ipv4.conf.all.accept_redirects,eq,0,1,A forged redirect can send traffic through another host,net.ipv4.conf.all.accept_redirects = 0
+NET-03,Kernel network,TCP timestamps off (finding N-03),sysctl.conf,net.ipv4.tcp_timestamps,eq,0,1,Timestamps let a scanner estimate the uptime of the server,net.ipv4.tcp_timestamps = 0
+DBS-01,MySQL,MySQL listens only on its server address,mysqld.cnf,bind-address,eq,10.50.20.21,*,0.0.0.0 or * listens on every network interface,bind-address = 10.50.20.21
+DBS-02,MySQL,LOAD DATA LOCAL disabled,mysqld.cnf,local_infile,eq,0,0,Turned on for a one-time import in 2025; MySQL advises keeping it off unless needed,local_infile = 0
+FIL-01,Files,/etc/shadow readable only by root and group shadow,stat_shadow.txt,/etc/shadow,mode,640,-,The file holds the password hashes,chmod 640 /etc/shadow
+SVC-01,Services,Printing service (CUPS) not enabled,enabled_services.txt,cups.service,off,disabled,disabled,A database server does not print,systemctl disable --now cups.service
+SVC-02,Services,Avahi network discovery not enabled,enabled_services.txt,avahi-daemon.service,off,disabled,disabled,It announces the server on the network; not needed,systemctl disable --now avahi-daemon.service
+UPD-01,Updates,Automatic security updates on,20auto-upgrades,APT::Periodic::Unattended-Upgrade,eq,1,0,Security fixes are installed without waiting for a person,"APT::Periodic::Unattended-Upgrade ""1"";"

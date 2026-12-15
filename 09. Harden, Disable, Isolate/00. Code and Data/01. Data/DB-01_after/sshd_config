@@ -1,0 +1,13 @@
+# sshd_config extract - DB-01 - 2026-12-16 21:30 (Lab 2 Part 03, commit "N-03 + baseline v1 on DB-01")
+Include /etc/ssh/sshd_config.d/*.conf
+Port 22
+PermitRootLogin no
+MaxAuthTries 4
+LoginGraceTime 30
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM yes
+X11Forwarding no
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server

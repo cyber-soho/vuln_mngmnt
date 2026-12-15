@@ -1,0 +1,8 @@
+step,change,finding,ticket,rules,published,extra,warehouse_ports
+0,before,-,-,12,4,11,10
+1,remove R1,N-06,CHG-2026-201,11,3,10,10
+2,remove R3,F-07,CHG-2026-202,10,2,9,10
+3,remove R4,F-02,CHG-2026-203,9,1,8,10
+4,remove R6,F-05 N-03,CHG-2026-204,8,1,7,10
+5,narrow R8: port 80|443|9100 -> 9100,F-09,CHG-2026-205,8,1,6,10
+6,"replace R9 -> R9a, R9b, R9c",F-10,CHG-2026-206,10,1,0,4

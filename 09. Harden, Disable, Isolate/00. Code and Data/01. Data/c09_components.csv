@@ -1,0 +1,11 @@
+id,host,component,kind,state,business_need,used_30d,evidence,removable,risk,dependency
+C-01,FS-01,SMBv1 server (Windows feature FS-SMB1),protocol,enabled,none,0,SMB1 access audit (event 3000): 0 clients in 30 days,yes,WannaCry spread through SMBv1 in 2017; Microsoft deprecated SMBv1 in 2014,
+C-02,DC-01,Print Spooler service,service,running,none,0,0 print jobs in 30 days; offices print directly to PRN-01 on port 9100,no,PrintNightmare (CVE-2021-34527); Microsoft recommends disabling it on domain controllers,
+C-03,DC-01,TLS 1.0 and TLS 1.1 server protocols (N-02),protocol,enabled,none,1,LDAPS handshakes in 30 days: NAS-01 still negotiates TLS 1.0,no,old protocol versions with known weaknesses (finding N-02),NAS-01 firmware update CR-07 on 2026-12-20 04:00-04:30
+C-04,PRN-01,Telnet (TCP 23),service,enabled,none,0,printer log: 0 Telnet sessions in 30 days,no,sends passwords in clear text,
+C-05,PRN-01,FTP (TCP 21),service,enabled,none,0,printer log: 0 FTP sessions in 30 days,no,clear text; anyone on the network can upload files to the printer,
+C-06,PRN-01,SNMP v1/v2c with community public,service,enabled,IT monitoring (toner and errors),8640,SCN-01 polls every 5 minutes (8640 polls in 30 days),no,the community public is a default password sent in clear text,
+C-07,WEB-01,old log4j-core-2.14.1.jar in /opt/store/backup/lib (F-01),library,present,none,0,not in the classpath of store.service (start script and systemd unit checked),yes,CVE-2021-44228 (Log4Shell); the file keeps finding F-01 open,
+C-08,FS-01,Remote Desktop (TCP 3389; F-07),service,enabled,IT administrators,17,14 sessions from the Admin network and 3 from the Internet (rule R3) in 30 days,no,Remote Desktop published to the Internet is a common ransomware entry point,
+C-09,WS-01..03,SMBv1 client,protocol,not installed,none,0,Get-WindowsOptionalFeature SMB1Protocol-Client: Disabled,yes,-,
+C-10,DC-01,Guest account,account,disabled,none,0,Get-ADUser Guest: Enabled False,no,-,

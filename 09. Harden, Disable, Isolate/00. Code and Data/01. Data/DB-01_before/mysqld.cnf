@@ -1,0 +1,7 @@
+# /etc/mysql/mysql.conf.d/mysqld.cnf extract - DB-01 - 2026-12-15 22:10
+[mysqld]
+user            = mysql
+bind-address    = 10.50.20.21
+mysqlx-bind-address = 127.0.0.1
+local_infile    = 1
+max_connections = 300

@@ -1,0 +1,13 @@
+# sshd_config extract - DB-01 - 2026-12-15 22:10
+Include /etc/ssh/sshd_config.d/*.conf
+Port 22
+PermitRootLogin yes
+#MaxAuthTries 6
+LoginGraceTime 30
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM yes
+X11Forwarding yes
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server

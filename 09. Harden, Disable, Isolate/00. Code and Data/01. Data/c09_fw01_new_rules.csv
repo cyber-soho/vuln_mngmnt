@@ -1,0 +1,5 @@
+step,rule,from,to,port,action,comment
+5,R8,Office,PRN-01,9100,allow,printing only - printer web page from the Admin network (R11)
+6,R9a,Warehouse,DB-01,8443,allow,StockSync inventory API - owner logistics manager - review 2027-03-31
+6,R9b,Warehouse,DC-01,53|88|389,allow,domain logon of WH-PC-01/02 (DNS Kerberos LDAP)
+6,R9c,Warehouse,any,any,deny-log,block and log everything else from the warehouse (alert in Lab 3)

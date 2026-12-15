@@ -1,0 +1,16 @@
+service,zone,reached_from,needed_by,extra_paths,findings,context
+FW-01:22,Edge,Admin only,Admin,none,N-06,none
+WEB-01:443,DMZ,Internet(R2),Internet,none,F-01 F-03 F-04,none
+WEB-01:22,DMZ,Admin only,Admin,none,F-02,none
+DB-01:3306,Servers,DMZ(R5),DMZ,none,-,none
+DB-01:8443,Servers,Warehouse(R9a),Warehouse,none,-,none
+DB-01:22,Servers,Admin only,Admin,none,F-05 N-03,none
+FS-01:3389,Servers,Admin only,Admin,none,F-07,none
+FS-01:445,Servers,Office(R7),Office,none,N-01,none
+DC-01:636,Servers,Office(R7),Office,none,N-02,none
+DC-01:53,Servers,Warehouse(R9b) Office(R7),Office Warehouse,none,-,none
+DC-01:88,Servers,Warehouse(R9b) Office(R7),Office Warehouse,none,-,none
+DC-01:389,Servers,Warehouse(R9b) Office(R7),Office Warehouse,none,-,none
+NAS-01:443,Servers,Admin only,Admin,none,F-08 N-04,none
+PRN-01:443,Office,Admin only,Admin,none,F-09,none
+PRN-01:9100,Office,Office(R8),Office,none,-,none

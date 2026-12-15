@@ -1,0 +1,424 @@
+<!-- c09_ex4_evidence_board.html - Example 4, Class 9 (Wed., Dec. 16, 2026) - 420-D05-AB Vulnerability Management - Cyber.SoHo Educational Hub -->
+<!-- TASK: turn the 12 targets of Lab 2 Part 03 into evidence (change, proof command, expected and observed result, verdict) and export hardening_evidence.md and the records EX-F-10, CR-F-12 and AC-N-04. -->
+<!-- LESSON: Lesson 4 - the proof loop; evidence versus verification; change request, risk acceptance and exception. LATER: Lab 2 Part 03 deliverables; report Part 1 (Dec. 19); Lab 3 Part 03 (Jan. 12). -->
+<!-- LEGAL: lab systems only; the commands shown were run on the designated AmberLoon lab systems. Legal Notice: https://cyber-soho.github.io/prevmon/00.01.%20cyber.soho%20-%20legal.html -->
+<!-- The document type tells the browser to use standards mode, so layout and scripts behave the same in every browser. -->
+<!DOCTYPE html>
+<!-- The root element; lang="en" helps screen readers and spell checkers. -->
+<html lang="en">
+<!-- The head holds the metadata, the title and the styles; nothing in it is drawn. -->
+<head>
+<!-- UTF-8 allows arrows, accents and the symbols used in the log. -->
+<meta charset="utf-8">
+<!-- The viewport rule makes the page fit phones and tablets. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The title appears in the browser tab. -->
+<title>Example 4 - Hardening evidence board (Lab 2 Part 03)</title>
+<!-- The style block holds the light theme; the page loads nothing from the Internet. -->
+<style>
+/* Brand colours of Cyber.SoHo: warm paper, deep teal, rust, plus green, blue and amber for the verdicts. */
+:root{--paper:#FAF7F2;--ink:#1C1917;--teal:#0E7C7B;--teal-l:#E4F2F1;--rust:#B5440C;--line:#E7E2D8;--muted:#6B6560;--ok:#0D8A6A;--rec:#2F5F98;--sch:#B7791F;}
+/* The body uses the system fonts and a small margin so that the page also fits inside an iframe. */
+body{margin:0;padding:12px;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;}
+/* The header row: title on the left, buttons on the right; it wraps on narrow screens. */
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
+/* The title is small and teal. */
+h1{font-size:16px;margin:0;color:var(--teal);}
+/* One look for all buttons: teal border, rounded corners, pointer cursor. */
+button{font:inherit;font-size:13px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:6px;padding:5px 10px;cursor:pointer;}
+/* The main button (Start / Pause) is filled so the eye finds it first. */
+button.main{background:var(--teal);color:#fff;}
+/* Two columns: the board on the left, the execution window on the right; one column on small screens. */
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;}
+/* Below 900 pixels the columns are stacked. */
+@media (max-width:900px){main{grid-template-columns:1fr;}}
+/* Every panel is a white card with a thin border. */
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;}
+/* Panel titles are small, upper-case and grey. */
+.card h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
+/* The drawing scales with its panel. */
+svg{width:100%;height:auto;display:block;}
+/* A card of the board moves smoothly when its column changes. */
+.tcard{transition:transform .6s ease;}
+/* The execution window: monospace text, scrolls when it is full. */
+#log{height:420px;overflow:auto;background:#fffdf9;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;}
+/* Colours of the log lines: changes in amber, proofs in green, records in blue, schedules in brown. */
+.c{color:#8a5a00;} .p{color:var(--ok);} .r{color:var(--rec);} .s{color:var(--sch);} .x{color:var(--rust);font-weight:700;}
+/* The status line under the buttons. */
+#status{font-size:12px;color:var(--muted);margin-top:6px;}
+/* The results table at the bottom. */
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;background:#fff;}
+/* Cells have a thin bottom border and small padding. */
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;}
+/* The preview of the generated Markdown file. */
+#md{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:#fffdf9;border:1px solid var(--line);border-radius:8px;padding:8px;max-height:260px;overflow:auto;}
+/* End of the style block. */
+</style>
+<!-- End of the head. -->
+</head>
+<!-- The body holds everything that is drawn. -->
+<body>
+<!-- The header: title and the control buttons required by the lecture. -->
+<header>
+<!-- The title names the example and the lab part it belongs to. -->
+<h1>Example 4 — Hardening evidence board (Lab 2 Part 03, AmberLoon)</h1>
+<!-- The group of buttons; each one calls a function of the script below. -->
+<div>
+<!-- Start / Pause runs the steps automatically and stops where you pause. -->
+<button id="bStart" class="main" onclick="toggleRun()">▶ Start</button>
+<!-- Step runs exactly one step, so that it can be discussed. -->
+<button onclick="stepOnce()">Step</button>
+<!-- Restart puts every card back in TO DO and clears the log. -->
+<button onclick="restart()">↺ Restart</button>
+<!-- Copy code puts the source of this page in the clipboard. -->
+<button onclick="copySource()">Copy code</button>
+<!-- Export saves hardening_evidence.md (available at any time; it contains the cards already decided). -->
+<button onclick="exportEvidence()">Export hardening_evidence.md</button>
+<!-- Export the three records as three Markdown files. -->
+<button onclick="exportRecords()">Export EX-F-10, CR-F-12, AC-N-04</button>
+<!-- Download the board as an SVG drawing. -->
+<button onclick="dlSVG()">Board (SVG)</button>
+<!-- Download the board as a PNG picture. -->
+<button onclick="dlPNG()">Board (PNG)</button>
+<!-- End of the button group. -->
+</div>
+<!-- End of the header. -->
+</header>
+<!-- The two panels. -->
+<main>
+<!-- Left panel: the board. -->
+<section class="card">
+<!-- Panel title. -->
+<h2>Board — 12 targets of Lab 2 Part 03</h2>
+<!-- The board is an SVG drawing; the script draws the columns, the cards and the progress ring. -->
+<svg id="board" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evidence board with five columns"></svg>
+<!-- The status line tells which step comes next. -->
+<div id="status">Press Start or Step. 25 steps: a change and a proof for each of the 12 targets, then the export.</div>
+<!-- End of the left panel. -->
+</section>
+<!-- Right panel: the execution window. -->
+<section class="card">
+<!-- Panel title. -->
+<h2>Execution window</h2>
+<!-- Each step writes one line here; the lines stay when you pause. -->
+<div id="log"></div>
+<!-- End of the right panel. -->
+</section>
+<!-- End of the two panels. -->
+</main>
+<!-- The results table, filled card by card. -->
+<section class="card" style="margin-top:12px">
+<!-- Title of the table. -->
+<h2>Results (one line per target)</h2>
+<!-- The table itself; the header row is written here, the body by the script. -->
+<table><thead><tr><th>Target</th><th>Finding</th><th>Proof command</th><th>Observed</th><th>Verdict</th></tr></thead><tbody id="rows"></tbody></table>
+<!-- End of the results section. -->
+</section>
+<!-- The preview of the file that Export will save. -->
+<section class="card" style="margin-top:12px">
+<!-- Title of the preview. -->
+<h2>Preview of hardening_evidence.md</h2>
+<!-- The Markdown text appears here after the export step. -->
+<div id="md">(appears at step 25)</div>
+<!-- End of the preview section. -->
+</section>
+<!-- The script: data, drawing, step engine and exports. -->
+<script>
+// The original source of this page, kept before any change, for the Copy code button.
+var SOURCE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+// The five columns of the board, with their x position and colour.
+var COLS = [["TO DO", 10, "#9a948d"], ["CHANGED", 190, "#B7791F"], ["PROVEN", 370, "#0D8A6A"], ["RECORDED", 550, "#2F5F98"], ["SCHEDULED", 730, "#8a5a00"]];
+// The 12 targets: id, label, findings, change, proof command, expected, observed, verdict and record (if any).
+var T = [
+// T-01: the three Internet rules of FW-01.
+{id:"T-01", label:"FW-01 R1, R3, R4", f:"N-06 F-07 F-02", change:"Rules R1, R3, R4 removed (CHG-2026-201 to 203)", cmd:"nmap -Pn -p 22,2222,3389 203.0.113.10   (from 198.51.100.25)", exp:"22, 2222 and 3389 filtered", obs:"22/tcp filtered · 2222/tcp filtered · 3389/tcp filtered", v:"PROVEN"},
+// T-02: the internal rules of FW-01.
+{id:"T-02", label:"FW-01 R6, R8, R9", f:"F-05 N-03 F-09 F-10", change:"R6 removed; R8 = port 9100 only; R9 → R9a, R9b, R9c (CHG-2026-204 to 206)", cmd:"python3 c09_ex3_isolation_planner.py", exp:"extra paths 0", obs:"extra paths now 0 · published 1 · warehouse 4 ports", v:"PROVEN"},
+// T-03: SMB signing on the file server.
+{id:"T-03", label:"FS-01 SMB signing", f:"N-01", change:"Set-SmbServerConfiguration -RequireSecuritySignature $true -Force", cmd:"Get-SmbServerConfiguration | Select RequireSecuritySignature", exp:"True", obs:"RequireSecuritySignature : True", v:"PROVEN"},
+// T-04: SMBv1 on the file server (Example 2, C-01).
+{id:"T-04", label:"FS-01 SMBv1", f:"C-01", change:"Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force (feature removed Sunday)", cmd:"Get-SmbServerConfiguration | Select EnableSMB1Protocol", exp:"False", obs:"EnableSMB1Protocol : False", v:"PROVEN"},
+// T-05: the Print Spooler of the domain controller (Example 2, C-02).
+{id:"T-05", label:"DC-01 Print Spooler", f:"C-02", change:"Stop-Service Spooler; Set-Service Spooler -StartupType Disabled", cmd:"Get-Service Spooler | Select Status, StartType", exp:"Stopped, Disabled", obs:"Status : Stopped · StartType : Disabled", v:"PROVEN"},
+// T-06: TLS 1.0 and 1.1 on the domain controller, which waits for the NAS-01 firmware.
+{id:"T-06", label:"DC-01 TLS 1.0/1.1", f:"N-02", change:"SCHANNEL keys prepared; applied after the NAS-01 firmware (CR-07)", cmd:"nmap --script ssl-enum-ciphers -p 636 10.50.20.10   (Dec. 20, after 4:30 a.m.)", exp:"TLSv1.2 and TLSv1.3 only", obs:"not run yet: change planned Sun., Dec. 20, 4:30 a.m.", v:"SCHEDULED"},
+// T-07: the printer (password and services).
+{id:"T-07", label:"PRN-01 printer", f:"F-09 C-04 C-05 C-06", change:"Unique admin password; Telnet and FTP off; SNMPv3 from the Admin network only", cmd:"login with the default password · nmap -p 21,23 10.50.30.50", exp:"login refused; 21 and 23 closed", obs:"login refused · 21/tcp closed · 23/tcp closed", v:"PROVEN"},
+// T-08: the baseline of DB-01 and the TCP timestamps (Example 1).
+{id:"T-08", label:"DB-01 baseline", f:"N-03", change:"Baseline v1 applied; net.ipv4.tcp_timestamps = 0", cmd:"sysctl net.ipv4.tcp_timestamps · bash c09_ex1_baseline_audit.sh after", exp:"0; no FAIL", obs:"tcp_timestamps = 0 · PASS 13 FAIL 0 EXCEPTION 1 (93 %)", v:"PROVEN"},
+// T-09: the old Log4j file of WEB-01 (Example 2, C-07).
+{id:"T-09", label:"WEB-01 old Log4j", f:"F-01 C-07", change:"Archived with its SHA-256, then removed from /opt/store/backup/lib", cmd:"find / -xdev -name 'log4j-core-2.14.1.jar' | wc -l · credentialed re-scan", exp:"0; no Log4j finding", obs:"0 · re-scan: no Log4j finding on WEB-01", v:"PROVEN"},
+// T-10: the warehouse computers, isolated but still unsupported.
+{id:"T-10", label:"WH-PC-01/02", f:"F-10", change:"Isolated by R9a, R9b, R9c; attachments and web downloads blocked", cmd:"Test-NetConnection 10.50.20.15 -Port 445   (from WH-PC-01)", exp:"TcpTestSucceeded False", obs:"TcpTestSucceeded : False · Windows 10 still unsupported", v:"RECORDED", rec:"exception EX-F-10"},
+// T-11: the public cloud bucket, which belongs to another owner.
+{id:"T-11", label:"CLOUD-S3 bucket", f:"F-12", change:"Change request sent to the owner of the cloud account", cmd:"CR-F-12 registered; owner's change window Dec. 18", exp:"request with change, reason, rollback", obs:"request recorded · owner's confirmation pending", v:"RECORDED", rec:"change request CR-F-12"},
+// T-12: the TCP timestamps of the NAS, an appliance without such a setting.
+{id:"T-12", label:"NAS-01 timestamps", f:"N-04", change:"No change possible: the firmware has no setting", cmd:"signed risk acceptance AC-N-04", exp:"owner signature and review date", obs:"signed by the IT manager · review after the Dec. 20 firmware", v:"RECORDED", rec:"risk acceptance AC-N-04"}
+// End of the list of targets.
+];
+// The column of each card (0 = TO DO at the start) and the next step to run.
+var where = [], next = 0, timer = null;
+// Shortcut to create an SVG element with its attributes.
+function el(tag, attrs, text) {
+  // createElementNS is needed for SVG elements.
+  var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  // Copy every attribute given in the object.
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  // Add the text, if there is one.
+  if (text !== undefined) e.textContent = text;
+  // Return the new element.
+  return e;
+// End of the function el.
+}
+// Index of a column from its name.
+function colIndex(name) {
+  // findIndex returns the position of the first column whose name matches.
+  return COLS.findIndex(function (c) { return c[0] === name; });
+// End of the function colIndex.
+}
+// Draw the empty board: background, column headers and the progress ring.
+function drawBoard() {
+  // The SVG element of the page.
+  var s = document.getElementById("board");
+  // Remove everything that was drawn before.
+  s.innerHTML = "";
+  // A white background, so that the PNG export is not transparent.
+  s.appendChild(el("rect", {x:0, y:0, width:900, height:600, fill:"#ffffff"}));
+  // One header and one light column per board column.
+  COLS.forEach(function (c) {
+    // The light background of the column.
+    s.appendChild(el("rect", {x:c[1], y:20, width:170, height:540, rx:10, fill:"#f7f4ee", stroke:"#E7E2D8"}));
+    // The column title in the column colour.
+    s.appendChild(el("text", {x:c[1] + 85, y:44, "text-anchor":"middle", "font-size":14, "font-weight":700, fill:c[2]}, c[0]));
+  // End of the loop over the columns.
+  });
+  // The ring that shows how many targets are decided (drawn under the SCHEDULED column).
+  s.appendChild(el("circle", {cx:815, cy:440, r:52, fill:"none", stroke:"#E7E2D8", "stroke-width":12}));
+  // The coloured part of the ring; its length grows with the progress.
+  s.appendChild(el("circle", {id:"ring", cx:815, cy:440, r:52, fill:"none", stroke:"#0E7C7B", "stroke-width":12, "stroke-dasharray":"0 327", transform:"rotate(-90 815 440)"}));
+  // The number in the middle of the ring.
+  s.appendChild(el("text", {id:"ringtxt", x:815, y:447, "text-anchor":"middle", "font-size":20, "font-weight":700, fill:"#1C1917"}, "0/12"));
+  // The label under the ring.
+  s.appendChild(el("text", {x:815, y:515, "text-anchor":"middle", "font-size":12, fill:"#6B6560"}, "targets decided"));
+  // One group per card: a rounded rectangle, the id and the label.
+  T.forEach(function (t, i) {
+    // The group that moves when the card changes column.
+    var g = el("g", {id:"card" + i, "class":"tcard"});
+    // The rectangle of the card.
+    g.appendChild(el("rect", {id:"cr" + i, x:0, y:0, width:160, height:32, rx:7, fill:"#ffffff", stroke:"#9a948d", "stroke-width":1.5}));
+    // The id of the card, in bold.
+    g.appendChild(el("text", {x:8, y:20, "font-size":12, "font-weight":700, fill:"#1C1917"}, t.id));
+    // The short label of the card.
+    g.appendChild(el("text", {x:44, y:20, "font-size":11.5, fill:"#1C1917"}, t.label));
+    // Add the group to the drawing.
+    s.appendChild(g);
+  // End of the loop over the cards.
+  });
+  // Place every card in its column.
+  place();
+// End of the function drawBoard.
+}
+// Put each card at its place: column of the card, row = rank of the card inside that column.
+function place() {
+  // Count the cards already placed in each column.
+  var rank = [0, 0, 0, 0, 0];
+  // Loop over the cards in their original order.
+  T.forEach(function (t, i) {
+    // The column of this card.
+    var c = where[i];
+    // The position: 5 pixels inside the column, 36 pixels between rows, starting under the header.
+    var x = COLS[c][1] + 5, y = 64 + rank[c] * 36;
+    // One more card in this column.
+    rank[c]++;
+    // Move the group with a CSS transform (the transition animates the move).
+    document.getElementById("card" + i).style.transform = "translate(" + x + "px," + y + "px)";
+    // The border of the card takes the colour of its column.
+    document.getElementById("cr" + i).setAttribute("stroke", COLS[c][2]);
+  // End of the loop over the cards.
+  });
+  // The number of cards that left TO DO and CHANGED (= decided).
+  var done = where.filter(function (c) { return c >= 2; }).length;
+  // The ring is 327 pixels long (2 × π × 52); the coloured part is proportional to the progress.
+  document.getElementById("ring").setAttribute("stroke-dasharray", (327 * done / T.length).toFixed(1) + " 327");
+  // Write the number in the middle of the ring.
+  document.getElementById("ringtxt").textContent = done + "/" + T.length;
+// End of the function place.
+}
+// Write one line in the execution window, with a colour class.
+function log(text, cls) {
+  // The window element.
+  var box = document.getElementById("log");
+  // A new line (a span) with the text.
+  var line = document.createElement("span");
+  // The colour class (c, p, r, s or x).
+  line.className = cls || "";
+  // The text of the line followed by a line break.
+  line.textContent = text + "\n";
+  // Add it at the end of the window.
+  box.appendChild(line);
+  // Scroll so that the last line is visible.
+  box.scrollTop = box.scrollHeight;
+// End of the function log.
+}
+// Run one step: even steps change a card, odd steps prove it; step 24 exports.
+function stepOnce() {
+  // After the last step there is nothing more to do.
+  if (next > 24) { stop(); return; }
+  // The card of this step and the phase (0 = change, 1 = proof).
+  var i = Math.floor(next / 2), phase = next % 2, t = T[i];
+  // The last step: build the Markdown file and show it.
+  if (next === 24) {
+    // Count the verdicts of the board.
+    var n = {PROVEN:0, RECORDED:0, SCHEDULED:0};
+    // Add one for each card.
+    T.forEach(function (x) { n[x.v]++; });
+    // Write the final line in the log.
+    log("STEP 25 | EXPORT | hardening_evidence.md ready: 12 lines | PROVEN " + n.PROVEN + " | RECORDED " + n.RECORDED + " | SCHEDULED " + n.SCHEDULED, "x");
+    // Show the Markdown text in the preview.
+    document.getElementById("md").textContent = evidenceMD();
+  // Otherwise, a change step.
+  } else if (phase === 0) {
+    // The card moves to CHANGED.
+    where[i] = 1;
+    // Log the change.
+    log("STEP " + (next + 1) + " | CHANGE | " + t.id + " " + t.label + " | " + t.change, "c");
+  // Otherwise, a proof step.
+  } else {
+    // The card moves to the column of its verdict.
+    where[i] = colIndex(t.v);
+    // The colour of the log line depends on the verdict.
+    var cls = t.v === "PROVEN" ? "p" : (t.v === "RECORDED" ? "r" : "s");
+    // Log the proof: command, expected, observed, verdict (and the record when there is one).
+    log("STEP " + (next + 1) + " | PROVE | " + t.id + " | " + t.cmd + " | expected: " + t.exp + " | observed: " + t.obs + " | " + t.v + (t.rec ? " (" + t.rec + ")" : ""), cls);
+    // Add the line of the results table.
+    var tr = document.createElement("tr");
+    // The five cells of the line.
+    tr.innerHTML = "<td>" + t.id + " " + t.label + "</td><td>" + t.f + "</td><td><code>" + t.cmd + "</code></td><td>" + t.obs + "</td><td><b>" + t.v + "</b>" + (t.rec ? "<br>" + t.rec : "") + "</td>";
+    // Append the line to the table body.
+    document.getElementById("rows").appendChild(tr);
+  // End of the three cases.
+  }
+  // Move the cards on the board.
+  place();
+  // Go to the next step.
+  next++;
+  // Update the status line.
+  document.getElementById("status").textContent = next > 24 ? "Finished — export the files with the buttons above." : "Next: step " + (next + 1) + " of 25.";
+// End of the function stepOnce.
+}
+// Start or pause the automatic run.
+function toggleRun() {
+  // A running timer means "pause".
+  if (timer) { stop(); return; }
+  // Otherwise start one step every 0.9 seconds.
+  timer = setInterval(stepOnce, 900);
+  // Change the label of the button.
+  document.getElementById("bStart").textContent = "⏸ Pause";
+// End of the function toggleRun.
+}
+// Stop the automatic run (the position is kept, so Start continues from here).
+function stop() {
+  // Clear the timer.
+  clearInterval(timer);
+  // Forget it.
+  timer = null;
+  // Restore the label of the button.
+  document.getElementById("bStart").textContent = "▶ Start";
+// End of the function stop.
+}
+// Put everything back to the beginning.
+function restart() {
+  // Stop a running timer.
+  stop();
+  // All cards in TO DO, next step = the first one.
+  where = T.map(function () { return 0; }); next = 0;
+  // Clear the log, the table and the preview.
+  document.getElementById("log").textContent = ""; document.getElementById("rows").innerHTML = ""; document.getElementById("md").textContent = "(appears at step 25)";
+  // Draw the board again.
+  drawBoard();
+  // Reset the status line.
+  document.getElementById("status").textContent = "Press Start or Step. 25 steps: a change and a proof for each of the 12 targets, then the export.";
+// End of the function restart.
+}
+// Build the text of hardening_evidence.md from the cards already proven or recorded.
+function evidenceMD() {
+  // The title and the context of the file.
+  var md = "# hardening_evidence.md - Lab 2 Part 03 - AmberLoon (lab) - 2026-12-16\n\n";
+  // The header of the Markdown table.
+  md += "| Target | Finding | Change | Proof (command) | Observed | Verdict |\n|---|---|---|---|---|---|\n";
+  // One line per card that has a verdict.
+  T.forEach(function (t, i) { if (where[i] >= 2) md += "| " + t.id + " " + t.label + " | " + t.f + " | " + t.change + " | `" + t.cmd + "` | " + t.obs + " | " + t.v + (t.rec ? " (" + t.rec + ")" : "") + " |\n"; });
+  // The closing sentence required in every submitted file.
+  md += "\nProduced only in my authorized lab environment; contains no real personal information, credentials or organizational data.\n";
+  // Return the text.
+  return md;
+// End of the function evidenceMD.
+}
+// The three records, as Markdown texts.
+var RECORDS = {
+  // The exception for the warehouse computers.
+  "EX-F-10.md": "# Exception EX-F-10 - Windows 10 past end of support on WH-PC-01 and WH-PC-02\n\n- Finding: F-10 (Windows 10 support ended on Oct. 14, 2025)\n- Reason: the warehouse inventory application (StockSync client) runs only on these computers; replacement needs a budget decision\n- Owner who accepts the risk: Logistics manager (business owner), with the IT manager\n- Compensating controls (proven 2026-12-16): R9a (DB-01:8443 only), R9b (DC-01:53/88/389 only), R9c deny-log; e-mail attachments and web downloads blocked for the warehouse accounts; from WH-PC-01, FS-01:445 not reachable\n- Decision expected: replacement or Extended Security Updates, by management, before 2027-01-31\n- Review: 2027-01-12 (Lab 3 Part 03) - End date: 2027-03-31\n- Approved: 2026-12-16\n",
+  // The change request for the cloud bucket.
+  "CR-F-12.md": "# Change request CR-F-12 - public cloud bucket (CLOUD-S3)\n\n- Finding: F-12 (bucket readable by anyone)\n- System owner: owner of the AWS account (Head of E-commerce)\n- Change: turn on S3 Block Public Access for the bucket; move the order exports to a private bucket\n- Reason: exports must never be public; out of scope for our network scanners\n- Rollback: turn Block Public Access off for that bucket only, with the owner's approval\n- Requested: 2026-12-16 - Window proposed: 2026-12-18\n",
+  // The risk acceptance for the NAS.
+  "AC-N-04.md": "# Risk acceptance AC-N-04 - TCP timestamps on NAS-01\n\n- Finding: N-04 (CVSS 2.6, low)\n- Reason: the appliance firmware offers no setting; the NAS is reachable only from the Admin network after Example 3\n- Owner: IT manager - signed 2026-12-16\n- Review: after the firmware update of 2026-12-20, and at the latest 2027-06-30\n"
+// End of the records.
+};
+// Save a text as a file (a temporary link with the download attribute).
+function save(name, text, type) {
+  // A Blob is a file in memory.
+  var url = URL.createObjectURL(new Blob([text], {type: type || "text/markdown"}));
+  // A temporary link that points to it.
+  var a = document.createElement("a");
+  // The address and the file name.
+  a.href = url; a.download = name;
+  // Click the link, then remove it.
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  // Free the memory a little later.
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+// End of the function save.
+}
+// Export hardening_evidence.md.
+function exportEvidence() {
+  // Save the Markdown text built from the board.
+  save("hardening_evidence.md", evidenceMD());
+// End of the function exportEvidence.
+}
+// Export the three records.
+function exportRecords() {
+  // One file per record, a little apart so the browser accepts several downloads.
+  Object.keys(RECORDS).forEach(function (k, j) { setTimeout(function () { save(k, RECORDS[k]); }, j * 400); });
+// End of the function exportRecords.
+}
+// Copy the source of the page into the clipboard.
+function copySource() {
+  // The modern clipboard interface, when the browser allows it.
+  if (navigator.clipboard) navigator.clipboard.writeText(SOURCE).then(function () { log("Code copied to the clipboard.", "x"); });
+// End of the function copySource.
+}
+// Download the board as SVG.
+function dlSVG() {
+  // Serialize the drawing into text and save it.
+  save("c09_ex4_board.svg", new XMLSerializer().serializeToString(document.getElementById("board")), "image/svg+xml");
+// End of the function dlSVG.
+}
+// Download the board as PNG (the SVG is drawn on a canvas twice as large).
+function dlPNG() {
+  // The drawing as text.
+  var svg = new XMLSerializer().serializeToString(document.getElementById("board"));
+  // An image that loads the SVG text.
+  var img = new Image();
+  // When it is loaded, draw it on a canvas and save the canvas as PNG.
+  img.onload = function () { var c = document.createElement("canvas"); c.width = 1800; c.height = 1200; c.getContext("2d").drawImage(img, 0, 0, 1800, 1200); c.toBlob(function (b) { var u = URL.createObjectURL(b); var a = document.createElement("a"); a.href = u; a.download = "c09_ex4_board.png"; a.click(); }); };
+  // Start loading (the cards keep their last position because CSS transforms are written as style).
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+// End of the function dlPNG.
+}
+// At load time: every card in TO DO, board drawn.
+restart();
+// End of the script.
+</script>
+<!-- End of the body. -->
+</body>
+<!-- End of the page. -->
+</html>

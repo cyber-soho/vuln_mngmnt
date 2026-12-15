@@ -1,0 +1,3 @@
+snapshot: DB-01 (10.50.20.21) Ubuntu 22.04 LTS
+taken: 2026-12-16 21:30 by svc-vmscan (read-only extracts)
+audit_date: 2026-12-16

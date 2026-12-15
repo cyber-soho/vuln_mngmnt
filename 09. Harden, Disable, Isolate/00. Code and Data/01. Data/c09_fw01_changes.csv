@@ -1,0 +1,7 @@
+step,op,rule,finding,reason,owner,ticket
+1,remove,R1,N-06,vendor support access of 2023 is no longer under contract; admins use the Admin network (R11),IT manager,CHG-2026-201
+2,remove,R3,F-07,Remote Desktop of FS-01 published to the Internet; remote work moves to the VPN with MFA,IT manager,CHG-2026-202
+3,remove,R4,F-02,SSH of WEB-01 opened to the Internet for one developer; the developer uses the VPN,Head of E-commerce,CHG-2026-203
+4,remove,R6,F-05 N-03,DMZ to DB-01 SSH added for convenience without a change ticket,IT manager,CHG-2026-204
+5,replace,R8,F-09,the office prints on port 9100; the printer web page is for IT only (R11),Office manager,CHG-2026-205
+6,replace,R9,F-10,TEMP-2024 any/any rule replaced by the two documented needs and a deny-log rule,Logistics manager + IT manager,CHG-2026-206

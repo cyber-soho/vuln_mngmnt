@@ -1,0 +1,7 @@
+UNIT FILE                      STATE
+apparmor.service               enabled
+cron.service                   enabled
+mysql.service                  enabled
+ssh.service                    enabled
+systemd-timesyncd.service      enabled
+unattended-upgrades.service    enabled

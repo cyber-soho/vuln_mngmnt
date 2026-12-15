@@ -1,0 +1,25 @@
+STEP 1 | CHANGE | T-01 FW-01 R1, R3, R4 | Rules R1, R3, R4 removed (CHG-2026-201 to 203)
+STEP 2 | PROVE | T-01 | nmap -Pn -p 22,2222,3389 203.0.113.10   (from 198.51.100.25) | expected: 22, 2222 and 3389 filtered | observed: 22/tcp filtered · 2222/tcp filtered · 3389/tcp filtered | PROVEN
+STEP 3 | CHANGE | T-02 FW-01 R6, R8, R9 | R6 removed; R8 = port 9100 only; R9 → R9a, R9b, R9c (CHG-2026-204 to 206)
+STEP 4 | PROVE | T-02 | python3 c09_ex3_isolation_planner.py | expected: extra paths 0 | observed: extra paths now 0 · published 1 · warehouse 4 ports | PROVEN
+STEP 5 | CHANGE | T-03 FS-01 SMB signing | Set-SmbServerConfiguration -RequireSecuritySignature $true -Force
+STEP 6 | PROVE | T-03 | Get-SmbServerConfiguration | Select RequireSecuritySignature | expected: True | observed: RequireSecuritySignature : True | PROVEN
+STEP 7 | CHANGE | T-04 FS-01 SMBv1 | Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force (feature removed Sunday)
+STEP 8 | PROVE | T-04 | Get-SmbServerConfiguration | Select EnableSMB1Protocol | expected: False | observed: EnableSMB1Protocol : False | PROVEN
+STEP 9 | CHANGE | T-05 DC-01 Print Spooler | Stop-Service Spooler; Set-Service Spooler -StartupType Disabled
+STEP 10 | PROVE | T-05 | Get-Service Spooler | Select Status, StartType | expected: Stopped, Disabled | observed: Status : Stopped · StartType : Disabled | PROVEN
+STEP 11 | CHANGE | T-06 DC-01 TLS 1.0/1.1 | SCHANNEL keys prepared; applied after the NAS-01 firmware (CR-07)
+STEP 12 | PROVE | T-06 | nmap --script ssl-enum-ciphers -p 636 10.50.20.10   (Dec. 20, after 4:30 a.m.) | expected: TLSv1.2 and TLSv1.3 only | observed: not run yet: change planned Sun., Dec. 20, 4:30 a.m. | SCHEDULED
+STEP 13 | CHANGE | T-07 PRN-01 printer | Unique admin password; Telnet and FTP off; SNMPv3 from the Admin network only
+STEP 14 | PROVE | T-07 | login with the default password · nmap -p 21,23 10.50.30.50 | expected: login refused; 21 and 23 closed | observed: login refused · 21/tcp closed · 23/tcp closed | PROVEN
+STEP 15 | CHANGE | T-08 DB-01 baseline | Baseline v1 applied; net.ipv4.tcp_timestamps = 0
+STEP 16 | PROVE | T-08 | sysctl net.ipv4.tcp_timestamps · bash c09_ex1_baseline_audit.sh after | expected: 0; no FAIL | observed: tcp_timestamps = 0 · PASS 13 FAIL 0 EXCEPTION 1 (93 %) | PROVEN
+STEP 17 | CHANGE | T-09 WEB-01 old Log4j | Archived with its SHA-256, then removed from /opt/store/backup/lib
+STEP 18 | PROVE | T-09 | find / -xdev -name 'log4j-core-2.14.1.jar' | wc -l · credentialed re-scan | expected: 0; no Log4j finding | observed: 0 · re-scan: no Log4j finding on WEB-01 | PROVEN
+STEP 19 | CHANGE | T-10 WH-PC-01/02 | Isolated by R9a, R9b, R9c; attachments and web downloads blocked
+STEP 20 | PROVE | T-10 | Test-NetConnection 10.50.20.15 -Port 445   (from WH-PC-01) | expected: TcpTestSucceeded False | observed: TcpTestSucceeded : False · Windows 10 still unsupported | RECORDED (exception EX-F-10)
+STEP 21 | CHANGE | T-11 CLOUD-S3 bucket | Change request sent to the owner of the cloud account
+STEP 22 | PROVE | T-11 | CR-F-12 registered; owner's change window Dec. 18 | expected: request with change, reason, rollback | observed: request recorded · owner's confirmation pending | RECORDED (change request CR-F-12)
+STEP 23 | CHANGE | T-12 NAS-01 timestamps | No change possible: the firmware has no setting
+STEP 24 | PROVE | T-12 | signed risk acceptance AC-N-04 | expected: owner signature and review date | observed: signed by the IT manager · review after the Dec. 20 firmware | RECORDED (risk acceptance AC-N-04)
+STEP 25 | EXPORT | hardening_evidence.md ready: 12 lines | PROVEN 8 | RECORDED 3 | SCHEDULED 1
