@@ -1,0 +1,19 @@
+id,asset,priority,due,decision,reason,fix_target,late_days,exception,freeze_note,next_step
+F-01,WEB-01,P1,2026-12-08,PATCH,remediate: apply the vendor fix,log4j-core 2.25.6 (2.25.x long-term support line) or 2.26.1,7,EXC-F-01 signed Dec. 8 on file,,"Lab 2 Part 02 (tonight, Dec. 15)"
+F-02,WEB-01,P1,2026-12-31,PATCH,remediate: apply the vendor fix,openssh-server >= 1:8.9p1-3ubuntu0.10 (USN-6859-1),0,,inside the freeze: finish before Dec. 19 or emergency change,"Lab 2 Part 02 (tonight, Dec. 15)"
+F-03,WEB-01,P1,2026-12-20,CODE-FIX,remediate: developer changes the code,parameterized queries in the plug-in (developer),0,,inside the freeze: finish before Dec. 19 or emergency change,developer ticket; re-test in Lab 3 Part 03 (Jan. 12)
+F-04,WEB-01,P2,2027-03-05,CODE-FIX,remediate: developer changes the code,ownership check on every order request (developer),0,,plan after Jan. 4 (freeze),developer ticket; re-test in Lab 3 Part 03 (Jan. 12)
+F-05,DB-01,P1,2026-12-12,PATCH,remediate: apply the vendor fix,kernel >= 5.15.0-101.111 and a reboot,3,EXC-F-05 signed Dec. 12 on file,,"Lab 2 Part 02 (tonight, Dec. 15)"
+F-06,FS-01,P2,2026-12-08,PATCH,remediate: apply the vendor fix,"cumulative update of Oct. 13, 2026 (KB5126651, build 17763.9376) or later",7,EXC-F-06 signed Dec. 8 on file,,"Lab 2 Part 02 (tonight, Dec. 15)"
+F-07,FS-01,P2,2027-01-04,CONFIGURE,remediate: change the configuration,remove the port-forward R3; remote access only through the VPN with MFA,0,,,Lab 2 Part 03 (Dec. 16)
+F-08,NAS-01,P3,2027-03-05,PATCH,remediate: apply the vendor fix,"vendor firmware, checksum verified",0,,,"Lab 2 Part 02 (tonight, Dec. 15)"
+F-09,PRN-01,P4,2027-03-05,CONFIGURE,remediate: change the configuration,"unique admin password, unused services off",0,,,Lab 2 Part 03 (Dec. 16)
+F-10,WH-PC,P2,2026-12-08,MITIGATE,no vendor fix: compensating control + exception,no vendor fix: replace the computers or enrol them in ESU,7,EXC-F-10 signed Dec. 8 on file,,Lab 2 Part 03 isolation + exception file
+F-11,WS,P2,2026-12-12,PATCH,remediate: apply the vendor fix,Acrobat Reader >= 23.006.20320 (APSB23-34),3,EXC-F-11 signed Dec. 12 on file,,"Lab 2 Part 02 (tonight, Dec. 15)"
+F-12,CLOUD-S3,P1,2027-01-04,CONFIGURE,remediate: change the configuration,Block Public Access on; exports moved to a private location,0,,,Lab 2 Part 03 (Dec. 16)
+N-01,FS-01,P3,2027-03-05,CONFIGURE,remediate: change the configuration,require SMB signing on the server,0,,,Lab 2 Part 03 (Dec. 16)
+N-02,DC-01,P4,2027-03-05,CONFIGURE,remediate: change the configuration,disable TLS 1.0 and 1.1; keep 1.2 and 1.3,0,,,Lab 2 Part 03 (Dec. 16)
+N-03,DB-01,P4,2027-06-03,ACCEPT,low risk: signed acceptance or a setting,"signed risk acceptance, or TCP timestamps off",0,,,"risk acceptance form, Lab 2 Part 03"
+N-04,NAS-01,P4,2027-06-03,ACCEPT,low risk: signed acceptance or a setting,"signed risk acceptance, or TCP timestamps off",0,,,"risk acceptance form, Lab 2 Part 03"
+N-05,DB-01,-,,CLOSE,"false positive: keep the evidence, change nothing",package 1:8.9p1-3ubuntu0.13 already >= fixed 0.10,0,,,"register: closed, evidence kept"
+N-06,FW-01,-,,VALIDATE,confirm with the vendor advisory before any change,read the firewall vendor's advisory for the installed release,0,,,"vendor advisory first (Lab 2 Part 01, N-06)"

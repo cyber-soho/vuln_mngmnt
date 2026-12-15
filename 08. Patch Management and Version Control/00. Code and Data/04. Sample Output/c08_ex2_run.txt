@@ -1,0 +1,19 @@
+AmberLoon - patch calendar built on Tue 2026-12-15
+Loaded 7 change requests from data/c08_patch_requests.csv
+CR-01  F-01  WEB-01      Emergency               Tue 2026-12-15 20:00-20:20  reboot:no   late, covered by EXC-F-01
+        by: IT administrator | why: late since Dec 8 (EXC-F-01) | backout: restore the old JAR from snapshot pre-lab2-WEB-01-20261215
+CR-02  F-02  WEB-01      Emergency               Tue 2026-12-15 20:25-20:35  reboot:no   on time
+        by: IT administrator | why: frozen from Dec. 19, due inside the freeze | backout: snapshot pre-lab2-WEB-01-20261215
+CR-03  F-05  DB-01       Emergency               Tue 2026-12-15 20:40-21:05  reboot:yes  late, covered by EXC-F-05
+        by: IT administrator | why: late since Dec 12 (EXC-F-05) | backout: boot the previous kernel (GRUB menu) or snapshot pre-lab2-DB-01-20261215
+CR-04  F-06  FS-01       Emergency               Tue 2026-12-15 21:10-21:50  reboot:yes  late, covered by EXC-F-06
+        by: IT administrator | why: late since Dec 8 (EXC-F-06) | backout: uninstall the update or snapshot pre-lab2-FS-01-20261215
+CR-05  F-11  WS-01       Emergency               Tue 2026-12-15 20:00-20:10  reboot:no   late, covered by EXC-F-11
+        by: IT technician | why: late since Dec 12 (EXC-F-11) | backout: reinstall the previous version from the software share
+CR-06  F-11  WS-02 WS-03 Emergency               Tue 2026-12-15 20:40-20:55  reboot:no   late, covered by EXC-F-11
+        by: IT technician | why: late since Dec 12 (EXC-F-11) | backout: reinstall the previous version from the software share
+CR-07  F-08  NAS-01      Normal (special window) Sun 2026-12-20 04:00-04:30  reboot:yes  on time
+        by: IT administrator | why: backup blackout 01:00-04:00 overlaps the Sunday window | backout: vendor recovery procedure; configuration exported first
+Summary: 7 changes, 6 emergency, 1 planned, 0 past 22:00; restarts needed on DB-01, FS-01, NAS-01
+Patch Tuesday: last Tue 2026-12-08, next Tue 2027-01-12 (next monthly cycle)
+Saved 7 lines to out/c08_patch_calendar.csv

@@ -1,0 +1,54 @@
+Patch verifier — 8 changes of Lab 2 Part 02, Tue. Dec. 15, 2026
+LOAD    CR-02 F-02 WEB-01: openssh-server
+        before 1:8.9p1-3ubuntu0.6 → after 1:8.9p1-3ubuntu0.18 | fixed in 1:8.9p1-3ubuntu0.10
+VERSION 1:8.9p1-3ubuntu0.18 ≥ 1:8.9p1-3ubuntu0.10 → PASS
+ACTIVE  sshd restarted by the package (systemctl status ssh: active since 20:34) → PASS
+RESCAN  T2-R 20:52, login OK → PASS
+SERVICE SSH login with the admin key works → PASS
+STATUS  VERIFIED — close the finding in the register
+LOAD    CR-01 F-01 WEB-01: log4j-core (store application)
+        before 2.14.1 → after 2.25.6 | fixed in 2.25.6
+VERSION 2.25.6 ≥ 2.25.6 → PASS
+ACTIVE  store service restarted at 20:18 → PASS
+RESCAN  T2-R 20:52: /opt/store/backup/lib/log4j-core-2.14.1.jar still present → FAIL (still reported)
+SERVICE home page and checkout respond → PASS
+STATUS  NOT FIXED — old copy still on disk: remove it and re-scan
+LOAD    CR-03 F-05 DB-01: Linux kernel (running)
+        before 5.15.0-91.101 → after 5.15.0-208.218 | fixed in 5.15.0-101.111
+VERSION 5.15.0-208.218 ≥ 5.15.0-101.111 → PASS
+ACTIVE  uname -r = 5.15.0-208-generic after the reboot of 21:02 → PASS
+RESCAN  T3-R 21:30, login OK → PASS
+SERVICE MySQL accepts connections from WEB-01 (after the revert of ef6c6f5) → PASS
+STATUS  VERIFIED — close the finding in the register
+LOAD    CR-04 F-06 FS-01: Windows Server 2019 build (CurrentBuild.UBR)
+        before 17763.9245 → after 17763.9625 | fixed in 17763.9376
+VERSION 17763.9625 ≥ 17763.9376 → PASS
+ACTIVE  restart done at 21:44, no restart pending → PASS
+RESCAN  T3-R 21:52, login OK → PASS
+SERVICE finance and HR shares open → PASS
+STATUS  VERIFIED — close the finding in the register
+LOAD    CR-05 F-11 WS-01: Adobe Acrobat Reader
+        before 23.003.20284 → after 26.002.21901 | fixed in 23.006.20320
+VERSION 26.002.21901 ≥ 23.006.20320 → PASS
+ACTIVE  Reader closed and reopened → PASS
+RESCAN  T4-R 20:30, login OK → PASS
+SERVICE a test PDF opens → PASS
+STATUS  VERIFIED — close the finding in the register
+LOAD    CR-06 F-11 WS-02: Adobe Acrobat Reader
+        before 23.003.20284 → after 26.002.21901 | fixed in 23.006.20320
+VERSION 26.002.21901 ≥ 23.006.20320 → PASS
+ACTIVE  Reader closed and reopened → PASS
+RESCAN  T4-R 21:05: login FAILED (WMI firewall rule) → NO RESULT (no login)
+SERVICE a test PDF opens → PASS
+STATUS  FIXED - NOT VERIFIED — repair the scan login, re-scan
+LOAD    CR-06 F-11 WS-03: Adobe Acrobat Reader
+        before 23.003.20284 → after 26.002.21901 | fixed in 23.006.20320
+VERSION 26.002.21901 ≥ 23.006.20320 → PASS
+ACTIVE  Reader closed and reopened → PASS
+RESCAN  T4-R 21:05, login OK → PASS
+SERVICE a test PDF opens → PASS
+STATUS  VERIFIED — close the finding in the register
+LOAD    CR-07 F-08 NAS-01: appliance firmware
+STATUS  PLANNED — Sun. Dec. 20, 04:00-04:30 (special window); verify after the change
+SUMMARY VERIFIED 5 · NOT FIXED 1 · FIXED - NOT VERIFIED 1 · PLANNED 1
+NEXT    rows not VERIFIED go back into the plan; export the change log

@@ -1,0 +1,8 @@
+cr,finding,host,performer,change,due,exception,reboot,frozen,blackout,minutes,wave,backout
+CR-01,F-01,WEB-01,IT administrator,"Replace log4j-core-2.14.1.jar by 2.25.6 (checksum verified), restart the store",2026-12-08,EXC-F-01,no,yes,,20,all,restore the old JAR from snapshot pre-lab2-WEB-01-20261215
+CR-02,F-02,WEB-01,IT administrator,apt install --only-upgrade openssh-server,2026-12-31,,no,yes,,10,all,snapshot pre-lab2-WEB-01-20261215
+CR-03,F-05,DB-01,IT administrator,"apt full-upgrade, then reboot on the new kernel",2026-12-12,EXC-F-05,yes,yes,,25,all,boot the previous kernel (GRUB menu) or snapshot pre-lab2-DB-01-20261215
+CR-04,F-06,FS-01,IT administrator,"Latest cumulative update from Windows Update, then restart",2026-12-08,EXC-F-06,yes,no,,40,all,uninstall the update or snapshot pre-lab2-FS-01-20261215
+CR-05,F-11,WS-01,IT technician,winget upgrade Adobe.Acrobat.Reader.64-bit (pilot computer),2026-12-12,EXC-F-11,no,no,,10,pilot,reinstall the previous version from the software share
+CR-06,F-11,WS-02 WS-03,IT technician,winget upgrade Adobe.Acrobat.Reader.64-bit (second wave),2026-12-12,EXC-F-11,no,no,,15,wave2,reinstall the previous version from the software share
+CR-07,F-08,NAS-01,IT administrator,"Vendor firmware (checksum verified), appliance restart",2027-03-05,,yes,no,01:00-04:00,30,all,vendor recovery procedure; configuration exported first

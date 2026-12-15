@@ -1,0 +1,9 @@
+date,host,finding,change,snapshot,commit,result
+2026-12-15,WEB-01,F-02,apt install --only-upgrade openssh-server,pre-lab2-WEB-01-20261215,5bf27ea,VERIFIED — close the finding in the register
+2026-12-15,WEB-01,F-01,"log4j-core-2.14.1.jar replaced by 2.25.6, store restarted",pre-lab2-WEB-01-20261215,JAR checksum in versions_before_after.md,NOT FIXED — old copy still on disk: remove it and re-scan
+2026-12-15,DB-01,F-05,"apt full-upgrade, reboot",pre-lab2-DB-01-20261215,04e3834,VERIFIED — close the finding in the register
+2026-12-15,FS-01,F-06,"cumulative update KB5143582 (Dec. 10, 2026), restart",pre-lab2-FS-01-20261215,evidence/FS-01_build.txt,VERIFIED — close the finding in the register
+2026-12-15,WS-01,F-11,winget upgrade Adobe.Acrobat.Reader.64-bit (pilot),none (workstation),evidence/WS-01_reader.txt,VERIFIED — close the finding in the register
+2026-12-15,WS-02,F-11,winget upgrade Adobe.Acrobat.Reader.64-bit (wave 2),none (workstation),evidence/WS-02_reader.txt,"FIXED - NOT VERIFIED — repair the scan login, re-scan"
+2026-12-15,WS-03,F-11,winget upgrade Adobe.Acrobat.Reader.64-bit (wave 2),none (workstation),evidence/WS-03_reader.txt,VERIFIED — close the finding in the register
+2026-12-15,NAS-01,F-08,vendor firmware (planned),configuration exported,-,"PLANNED — Sun. Dec. 20, 04:00-04:30 (special window)"

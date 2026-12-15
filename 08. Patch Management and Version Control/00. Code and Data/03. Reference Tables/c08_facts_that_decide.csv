@@ -1,0 +1,8 @@
+﻿Question about the finding,If the answer is yes,If the answer is no
+Is it confirmed?,continue with the next question,false positive: close it with its evidence (N-05) · unconfirmed: validate first (N-06)
+Does the vendor still support the product?,continue,"mitigate now, then replace or buy ESU (Extended Security Updates) (F-10)"
+Does the vendor publish a fix?,"patch (F-01, F-02, F-05, F-06, F-08, F-11)",code fix or configuration change
+Is the weakness in our own code?,"code fix by the developer (F-03, F-04)",—
+Is the weakness a setting?,"configuration change (F-07, F-09, F-12, N-01, N-02)",—
+"Can the fix be applied before the due date, inside the constraints?",apply it,compensating control + exception record
+Is the risk low and the fix more costly than the risk?,"signed acceptance is possible (N-03, N-04)",remediate

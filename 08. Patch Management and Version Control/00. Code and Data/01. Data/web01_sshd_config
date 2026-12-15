@@ -1,0 +1,9 @@
+# AmberLoon baseline - WEB-01 - /etc/ssh/sshd_config (excerpt)
+Port 22
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+AllowGroups ssh-admins
+# Interim mitigation for CVE-2024-6387 (F-02), added Dec. 8, 2026 - remove after the fixed package
+LoginGraceTime 0

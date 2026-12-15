@@ -1,0 +1,6 @@
+1f3faee (HEAD -> main, tag: post-patch-2026-12-15) Revert "quick fix: MySQL connection error after reboot"
+ef6c6f5 quick fix: MySQL connection error after reboot
+04e3834 F-05 DB-01: kernel 5.15.0-208.218 running after full-upgrade and reboot
+af337ae F-02 WEB-01: interim LoginGraceTime 0 removed after the fix (now 30)
+5bf27ea F-02 WEB-01: openssh-server 1:8.9p1-3ubuntu0.18 (fixed >= 0.10, USN-6859-1)
+4cd5d1e (tag: pre-patch-2026-12-15) BEFORE: WEB-01 and DB-01 configs and versions (snapshots pre-lab2-*-20261215)

@@ -1,0 +1,27 @@
+﻿title,url,why,category
+"Cyber.SoHo Legal Notice, Terms of Use and Acceptable Use Policy (v2.0)",https://cyber-soho.github.io/prevmon/00.01.%20cyber.soho%20-%20legal.html,"The rules of the course: authorized lab only (6.1), lab environment rules (6.4), data in labs (6.7), configuration changes (7.4), links and downloads (14), academic integrity (18).",Course rules
+NIST (National Institute of Standards and Technology) SP (Special Publication) 800-40 Rev. 4 — Guide to Enterprise Patch Management Planning,https://csrc.nist.gov/pubs/sp/800/40/r4/final,NIST (National Institute of Standards and Technology)’s definition of patch management and the preventive-maintenance approach (April 2022).,Standards and guidance
+National Institute of Standards and Technology (NIST),https://www.nist.gov/,The United States agency that publishes the SP (Special Publication) 800 series of security guides.,Standards and guidance
+Canadian Centre for Cyber Security,https://www.cyber.gc.ca/en,Canada’s national authority on cyber security; guidance for organizations of every size.,Standards and guidance
+Top 10 IT (information technology) security actions (ITSM.10.089),https://www.cyber.gc.ca/en/guidance/top-10-it-security-actions-protect-internet-connected-networks-and-information-itsm10089,Action #2: patch operating systems and applications; use supported versions.,Standards and guidance
+CISA (Cybersecurity and Infrastructure Security Agency) — Known Exploited Vulnerabilities catalog,https://www.cisa.gov/known-exploited-vulnerabilities-catalog,The list of vulnerabilities exploited in the wild; the reason for AmberLoon’s 7-day rule.,Vulnerability information
+Ubuntu Security Notices,https://ubuntu.com/security/notices,"Canonical’s advisories for Ubuntu packages, with the fixed version for each release.",Vendor advisories
+USN-6859-1 — OpenSSH vulnerability,https://ubuntu.com/security/notices/USN-6859-1,The advisory behind F-02; fixed version of openssh-server for Ubuntu 22.04.,Vendor advisories
+Ubuntu — CVE-2024-1086,https://ubuntu.com/security/CVE-2024-1086,"Ubuntu’s page for the kernel flaw of F-05, with the fixed kernel per release.",Vendor advisories
+Apache Log4j — Security,https://logging.apache.org/log4j/2.x/security.html,Apache’s list of Log4j vulnerabilities and fixed versions (F-01).,Vendor advisories
+Apache Log4j — Download,https://logging.apache.org/log4j/2.x/download.html,"Official downloads with SHA-512 (Secure Hash Algorithm, 512-bit) checksums and signatures; the 2.25.x long-term support line.",Vendor advisories
+Microsoft Security Update Guide,https://msrc.microsoft.com/update-guide,"Microsoft’s search engine of security updates by product, CVE (Common Vulnerabilities and Exposures) and date.",Vendor advisories
+"KB5126651 — Windows Server 2019, October 13, 2026 (build 17763.9376)",https://support.microsoft.com/help/5126651,The cumulative update that fixes F-06; its page lists the SQL (Structured Query Language) Server known issue.,Vendor advisories
+"KB5143582 — Windows Server 2019, December 10, 2026 out-of-band (build 17763.9625)",https://support.microsoft.com/help/5143582,The latest cumulative update installed on FS-01 tonight; an out-of-band release.,Vendor advisories
+Adobe APSB23-34 — Acrobat and Reader,https://helpx.adobe.com/security/products/acrobat/apsb23-34.html,The bulletin behind F-11; fixed version 23.006.20320.,Vendor advisories
+Semantic Versioning 2.0.0,https://semver.org/,The specification of MAJOR.MINOR.PATCH numbering.,Versions and Git
+Debian Policy — the Version field,https://www.debian.org/doc/debian-policy/ch-controlfields.html#version,"The official rules for epoch, upstream version and revision, used by dpkg.",Versions and Git
+Git — official site,https://git-scm.com/,Downloads and documentation of Git.,Versions and Git
+Pro Git (free book),https://git-scm.com/book/en/v2,The reference book of Git; chapters 1 and 2 cover tonight’s commands.,Versions and Git
+Microsoft Learn — winget upgrade,https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade,The command used for F-11 on the workstations.,Tools
+Oracle VirtualBox — documentation,https://www.virtualbox.org/wiki/Documentation,How snapshots are taken and restored in VirtualBox.,Tools
+Wazuh,https://wazuh.com/,The free and open-source SIEM (security information and event management) and XDR (extended detection and response) platform used in Lab 3.,Tools
+Greenbone Community Edition,https://www.greenbone.net/en/,"The open-source scanner of Lab 1, used again for tonight’s re-scans.",Tools
+Office of the Privacy Commissioner of Canada — PIPEDA (Personal Information Protection and Electronic Documents Act) Report of Findings #2019-001 (Equifax),https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2019/pipeda-2019-001/,The Canadian investigation of the 2017 Equifax breach: a known patch that was not applied.,Cases
+Microsoft — Helping our customers through the CrowdStrike outage,https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/,"Microsoft’s estimate (8.5 million Windows devices) of the July 19, 2024 faulty update.",Cases
+VirusTotal,https://www.virustotal.com/,Check any link or file before you trust it (Legal Notice 14.2 and Annex C).,Course rules

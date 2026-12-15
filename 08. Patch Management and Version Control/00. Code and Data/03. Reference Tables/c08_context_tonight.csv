@@ -1,0 +1,8 @@
+﻿Item,Value tonight
+Company (fictional),"AmberLoon Outfitters Inc. — online store, warehouse, office; 13 designated lab addresses"
+Findings,F-01 to F-12 and N-01 to N-06 (risk register v1 of Class 5)
+Maintenance window,"Sundays, 2:00 a.m. – 4:00 a.m."
+Change freeze,"WEB-01 and DB-01, Saturday Dec. 19, 2026 – Monday Jan. 4, 2027 (emergency changes only, with the owner’s approval)"
+Emergency window signed for tonight,"Tuesday Dec. 15, 8:00 p.m. – 10:00 p.m. (late rows and frozen hosts)"
+Backup blackout,NAS-01: every night 1:00 a.m. – 4:00 a.m. (backup jobs)
+Due-date policy,From the detection date: KEV (Known Exploited Vulnerabilities) 7 days · Critical 15 · High 30 · Medium 90 · Low 180

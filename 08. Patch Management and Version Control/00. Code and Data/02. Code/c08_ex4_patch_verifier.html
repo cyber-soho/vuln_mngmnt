@@ -1,0 +1,530 @@
+<!--
+  420-D05-AB Vulnerability Management - Class 8 (Tue., Dec. 15, 2026)
+  Example 4 - Patch verifier (self-contained HTML + JavaScript)
+
+  TASK: for every change of tonight's patch plan (Lab 2 Part 02), take the
+  evidence collected after the change (installed version, fixed version,
+  restart or reboot state, credentialed re-scan, service test), pass it
+  through four checks (version >= fixed, fix active, re-scan clean, service
+  works), decide the status of the finding (VERIFIED, FIXED - NOT VERIFIED,
+  NOT FIXED, FIX NOT ACTIVE, PLANNED), build one line of the change log per
+  change, draw the checks while they run, and export the change log as CSV.
+
+  HOW IT RELATES TO THE LECTURE: Lesson 4 - a patch is finished only when it
+  is proven: the version proof says the fixed code is installed, the restart
+  makes it active, the credentialed re-scan confirms it from the outside, and
+  the service test shows that the business still works.
+
+  LATER USE: the exported file is part02/change_log.csv of Lab 2 Part 02; the
+  rows that are not VERIFIED go back into the plan; Lab 3 Part 03 (Jan. 12)
+  repeats the four checks as its effectiveness test.
+
+  RUN: open the file in any browser; no Internet connection is needed.
+  Fictional company and data. Authorized lab only (Cyber.SoHo Legal Notice
+  v2.0, sections 6.1 and 7.4):
+  https://cyber-soho.github.io/prevmon/00.01.%20cyber.soho%20-%20legal.html
+-->
+<!-- The document type declaration makes the browser use standards mode. -->
+<!DOCTYPE html>
+<!-- The root element; lang="en" tells screen readers that the text is English. -->
+<html lang="en">
+<!-- The head holds the settings, the title and the styles; nothing in it is drawn. -->
+<head>
+<!-- UTF-8 allows the arrows and symbols used in the log. -->
+<meta charset="utf-8">
+<!-- The viewport rule makes the page fit phones and tablets. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The title appears in the browser tab. -->
+<title>Class 8 - Example 4 - Patch verifier</title>
+<!-- The style block holds every visual rule of the page (light theme, no external file). -->
+<style>
+/* Brand colours of the Cyber.SoHo light theme: paper, ink, teal, rust and the status colours. */
+:root{--paper:#FAF7F2;--ink:#1C1917;--teal:#0E7C7B;--teal-l:#E4F2F1;--rust:#B5440C;--line:#E7E2D8;--muted:#6B6560;--ok:#0d8a6a;--ko:#d03b3b;--amber:#E0A106;}
+/* The body uses the system font, the paper colour and a small margin so that the page fits inside a frame. */
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);margin:0;padding:12px;font-size:14px;}
+/* The header places the title on the left and the buttons on the right. */
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
+/* The title is small and teal. */
+h1{font-size:16px;margin:0;color:var(--teal);}
+/* Every button has the same look: teal border, rounded corners, pointer cursor. */
+button{border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;}
+/* The Start / Pause button is filled so that the eye finds it first. */
+button.primary{background:var(--teal);color:#fff;}
+/* A disabled button is greyed out. */
+button:disabled{opacity:.45;cursor:not-allowed;}
+/* The main area: the drawing on the left, the execution window on the right. */
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;}
+/* On narrow screens the two columns stack. */
+@media (max-width:900px){main{grid-template-columns:1fr;}}
+/* Every panel is a white card with a thin border. */
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;}
+/* Panel headings are small, uppercase and muted. */
+.card h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
+/* The drawing keeps its proportions at any width. */
+svg{width:100%;height:auto;display:block;}
+/* The execution window looks like a terminal: monospace, scrollable, one line per step. */
+#log{height:330px;overflow:auto;background:#fffdf9;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;margin:0;}
+/* Log colours: a passed check is green, a failed check red, a status line rust. */
+.p{color:var(--ok);} .f{color:var(--ko);font-weight:600;} .s{color:var(--rust);font-weight:700;} .i{color:var(--teal);}
+/* The status line under the buttons says what happens next. */
+#status{font-size:12px;color:var(--muted);margin:6px 0 0;}
+/* The change log table at the bottom. */
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+/* Table cells: thin bottom line, small padding. */
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;}
+/* Table headings use the light teal background. */
+th{background:var(--teal-l);}
+<!-- End of the style block. -->
+</style>
+<!-- End of the head. -->
+</head>
+<!-- The body holds everything that is drawn. -->
+<body>
+<!-- The header: title and the control buttons. -->
+<header>
+<!-- The title names the example and its lesson. -->
+<h1>Example 4 — Patch verifier (Lesson 4, Lab 2 Part 02)</h1>
+<!-- The button group; each button calls one function of the script below. -->
+<div>
+<!-- Start / Pause runs the checks automatically and stops after the current check. -->
+<button id="btnRun" class="primary" onclick="toggleRun()">▶ Start</button>
+<!-- Step runs exactly one check, so that the class can discuss it. -->
+<button id="btnStep" onclick="stepOnce()">Step</button>
+<!-- Restart clears the drawing, the log and the change log. -->
+<button onclick="restart()">↺ Restart</button>
+<!-- Copy puts the source code of this page in the clipboard. -->
+<button onclick="copySource()">Copy code</button>
+<!-- Export saves the change log built so far as a CSV file. -->
+<button onclick="exportCSV()">Export change log (CSV)</button>
+<!-- Download saves the drawing as an SVG file. -->
+<button onclick="downloadSVG()">SVG</button>
+<!-- Download saves the drawing as a PNG picture. -->
+<button onclick="downloadPNG()">PNG</button>
+<!-- End of the button group. -->
+</div>
+<!-- End of the header. -->
+</header>
+<!-- The two-column area. -->
+<main>
+<!-- Left panel: the checks drawn as gates. -->
+<section class="card">
+<!-- Panel label. -->
+<h2>Four checks per change — a token moves through the gates</h2>
+<!-- The drawing is built by the script inside this empty SVG element. -->
+<svg id="board" viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verification gates for each change"></svg>
+<!-- The status line. -->
+<p id="status">Press Start or Step.</p>
+<!-- End of the panel. -->
+</section>
+<!-- Right panel: the execution window. -->
+<section class="card">
+<!-- Panel label. -->
+<h2>Execution window</h2>
+<!-- Each check writes one or two lines here. -->
+<pre id="log"></pre>
+<!-- End of the panel. -->
+</section>
+<!-- End of the two-column area. -->
+</main>
+<!-- The change log card under the two panels. -->
+<section class="card" style="margin-top:12px">
+<!-- Panel label. -->
+<h2>Change log (part02/change_log.csv)</h2>
+<!-- The table is filled one row per change. -->
+<table><thead><tr><th>date</th><th>host</th><th>finding</th><th>change</th><th>snapshot</th><th>commit</th><th>result</th></tr></thead><tbody id="rows"></tbody></table>
+<!-- End of the panel. -->
+</section>
+<!-- The script holds the data, the version comparison and the step engine. -->
+<script>
+// SOURCE keeps the page as it was loaded, before the script draws anything, for the Copy button.
+const SOURCE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+// The evidence collected after each change tonight (fictional data; versions from the vendors' real numbering).
+const FIXES = [
+  // F-02: OpenSSH on WEB-01, upgraded by apt; the package restarts sshd itself.
+  {cr:"CR-02", id:"F-02", host:"WEB-01", item:"openssh-server", change:"apt install --only-upgrade openssh-server", before:"1:8.9p1-3ubuntu0.6", after:"1:8.9p1-3ubuntu0.18", fixed:"1:8.9p1-3ubuntu0.10", active:[true, "sshd restarted by the package (systemctl status ssh: active since 20:34)"], rescan:"clean", scan:"T2-R 20:52, login OK", test:[true, "SSH login with the admin key works"], snapshot:"pre-lab2-WEB-01-20261215", commit:"5bf27ea"},
+  // F-01: Log4j inside the store; the new JAR is in place but an old copy remains in a backup folder.
+  {cr:"CR-01", id:"F-01", host:"WEB-01", item:"log4j-core (store application)", change:"log4j-core-2.14.1.jar replaced by 2.25.6, store restarted", before:"2.14.1", after:"2.25.6", fixed:"2.25.6", active:[true, "store service restarted at 20:18"], rescan:"found", scan:"T2-R 20:52: /opt/store/backup/lib/log4j-core-2.14.1.jar still present", test:[true, "home page and checkout respond"], snapshot:"pre-lab2-WEB-01-20261215", commit:"JAR checksum in versions_before_after.md"},
+  // F-05: kernel of DB-01; the new kernel runs only after the reboot.
+  {cr:"CR-03", id:"F-05", host:"DB-01", item:"Linux kernel (running)", change:"apt full-upgrade, reboot", before:"5.15.0-91.101", after:"5.15.0-208.218", fixed:"5.15.0-101.111", active:[true, "uname -r = 5.15.0-208-generic after the reboot of 21:02"], rescan:"clean", scan:"T3-R 21:30, login OK", test:[true, "MySQL accepts connections from WEB-01 (after the revert of ef6c6f5)"], snapshot:"pre-lab2-DB-01-20261215", commit:"04e3834"},
+  // F-06: FS-01 received the latest cumulative update (Dec. 10, 2026 out-of-band, build 17763.9625).
+  {cr:"CR-04", id:"F-06", host:"FS-01", item:"Windows Server 2019 build (CurrentBuild.UBR)", change:"cumulative update KB5143582 (Dec. 10, 2026), restart", before:"17763.9245", after:"17763.9625", fixed:"17763.9376", active:[true, "restart done at 21:44, no restart pending"], rescan:"clean", scan:"T3-R 21:52, login OK", test:[true, "finance and HR shares open"], snapshot:"pre-lab2-FS-01-20261215", commit:"evidence/FS-01_build.txt"},
+  // F-11 on the pilot computer WS-01.
+  {cr:"CR-05", id:"F-11", host:"WS-01", item:"Adobe Acrobat Reader", change:"winget upgrade Adobe.Acrobat.Reader.64-bit (pilot)", before:"23.003.20284", after:"26.002.21901", fixed:"23.006.20320", active:[true, "Reader closed and reopened"], rescan:"clean", scan:"T4-R 20:30, login OK", test:[true, "a test PDF opens"], snapshot:"none (workstation)", commit:"evidence/WS-01_reader.txt"},
+  // F-11 on WS-02: the update worked, but the scanner cannot log in (the WMI rule problem seen on Dec. 5).
+  {cr:"CR-06", id:"F-11", host:"WS-02", item:"Adobe Acrobat Reader", change:"winget upgrade Adobe.Acrobat.Reader.64-bit (wave 2)", before:"23.003.20284", after:"26.002.21901", fixed:"23.006.20320", active:[true, "Reader closed and reopened"], rescan:"nologin", scan:"T4-R 21:05: login FAILED (WMI firewall rule)", test:[true, "a test PDF opens"], snapshot:"none (workstation)", commit:"evidence/WS-02_reader.txt"},
+  // F-11 on WS-03.
+  {cr:"CR-06", id:"F-11", host:"WS-03", item:"Adobe Acrobat Reader", change:"winget upgrade Adobe.Acrobat.Reader.64-bit (wave 2)", before:"23.003.20284", after:"26.002.21901", fixed:"23.006.20320", active:[true, "Reader closed and reopened"], rescan:"clean", scan:"T4-R 21:05, login OK", test:[true, "a test PDF opens"], snapshot:"none (workstation)", commit:"evidence/WS-03_reader.txt"},
+  // F-08: the NAS firmware is planned for Sunday 04:00 (backup blackout until 04:00): nothing to check tonight.
+  {cr:"CR-07", id:"F-08", host:"NAS-01", item:"appliance firmware", change:"vendor firmware (planned)", planned:"Sun. Dec. 20, 04:00-04:30 (special window)", snapshot:"configuration exported", commit:"-"}
+// End of the list FIXES.
+];
+// The names of the four gates, in the order they are checked.
+const GATES = ["Version ≥ fixed", "Fix active", "Re-scan clean", "Service works"];
+// The colour of each final status.
+const STATUS_COLOR = {"VERIFIED":"#0d8a6a", "FIXED - NOT VERIFIED":"#E0A106", "NOT FIXED":"#d03b3b", "FIX NOT ACTIVE":"#d03b3b", "PLANNED":"#6B6560", "BACK OUT":"#d03b3b"};
+
+// splitVer separates a Debian-style version into epoch, upstream part and revision.
+function splitVer(v) {
+  // The epoch is the number before the first colon (0 when there is none).
+  let epoch = 0, rest = v;
+  // When a colon is present, the part before it is the epoch.
+  if (v.includes(":")) { epoch = parseInt(v.split(":")[0], 10); rest = v.slice(v.indexOf(":") + 1); }
+  // The revision is the part after the LAST hyphen (empty when there is none).
+  const h = rest.lastIndexOf("-");
+  // Return the three parts; a version without a hyphen has an empty revision.
+  return h >= 0 ? [epoch, rest.slice(0, h), rest.slice(h + 1)] : [epoch, rest, ""];
+// End of function splitVer.
+}
+// order gives the sorting weight of one character, following the Debian rules (~ sorts before everything).
+function order(c) {
+  // The tilde sorts before anything, even before the end of the text.
+  if (c === "~") return -1;
+  // Letters sort by their character code.
+  if (/[A-Za-z]/.test(c)) return c.charCodeAt(0);
+  // Any other symbol sorts after all letters.
+  return c ? c.charCodeAt(0) + 256 : 0;
+// End of function order.
+}
+// cmpPart compares two version parts: text runs by character, digit runs as whole numbers.
+function cmpPart(a, b) {
+  // i and j walk through the two texts.
+  let i = 0, j = 0;
+  // Continue while one of the two texts still has characters.
+  while (i < a.length || j < b.length) {
+    // Compare the non-digit run first, character by character.
+    while ((i < a.length && !/\d/.test(a[i])) || (j < b.length && !/\d/.test(b[j]))) {
+      // Weight of the current character of each text (0 when the run has ended).
+      const ca = (i < a.length && !/\d/.test(a[i])) ? order(a[i]) : 0, cb = (j < b.length && !/\d/.test(b[j])) ? order(b[j]) : 0;
+      // The first difference decides.
+      if (ca !== cb) return ca - cb;
+      // Move both positions forward.
+      i++; j++;
+    // End of the while loop.
+    }
+    // Read the digit run of each text.
+    let na = "", nb = "";
+    // Collect the digits of text a.
+    while (i < a.length && /\d/.test(a[i])) na += a[i++];
+    // Collect the digits of text b.
+    while (j < b.length && /\d/.test(b[j])) nb += b[j++];
+    // Compare the two runs as numbers (an empty run counts as 0): this is where 10 > 6.
+    const d = (parseInt(na || "0", 10)) - (parseInt(nb || "0", 10));
+    // The first numeric difference decides.
+    if (d !== 0) return d;
+  // End of the while loop.
+  }
+  // No difference found: the parts are equal.
+  return 0;
+// End of function cmpPart.
+}
+// verCmp compares two whole versions: epoch first, then upstream part, then revision.
+function verCmp(x, y) {
+  // Split both versions into their three parts.
+  const a = splitVer(x), b = splitVer(y);
+  // A larger epoch always wins.
+  if (a[0] !== b[0]) return a[0] - b[0];
+  // Then the upstream parts are compared.
+  const u = cmpPart(a[1], b[1]);
+  // A difference in the upstream part decides.
+  if (u !== 0) return u;
+  // Otherwise the revisions decide.
+  return cmpPart(a[2], b[2]);
+// End of function verCmp.
+}
+
+// The engine state: list of steps, position, timer and results.
+let steps = [], pos = 0, timer = null, results = [];
+// Short helper: find an element by its id.
+const $ = (id) => document.getElementById(id);
+// log writes one line in the execution window, with an optional colour class.
+function log(text, cls) {
+  // Create a span so that the line can have its own colour.
+  const s = document.createElement("span");
+  // Apply the colour class (p = pass, f = fail, s = status, i = information).
+  if (cls) s.className = cls;
+  // The text of the line, followed by a line break.
+  s.textContent = text + "\n";
+  // Add the line to the window.
+  $("log").appendChild(s);
+  // Keep the newest line visible.
+  $("log").scrollTop = $("log").scrollHeight;
+// End of function log.
+}
+// el creates an SVG element with the given attributes (SVG needs its own namespace).
+function el(name, attrs, text) {
+  // Create the element in the SVG namespace.
+  const e = document.createElementNS("http://www.w3.org/2000/svg", name);
+  // Copy each attribute.
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  // Optional text content (for text elements).
+  if (text !== undefined) e.textContent = text;
+  // Return the new element.
+  return e;
+// End of function el.
+}
+// drawBoard draws the empty board: headings, one row per change, four gates per row, an empty status pill.
+function drawBoard() {
+  // The SVG element of the page.
+  const svg = $("board");
+  // Remove everything drawn before.
+  svg.innerHTML = "";
+  // A white background, so that the PNG export is not transparent.
+  svg.appendChild(el("rect", {x:0, y:0, width:760, height:430, fill:"#ffffff"}));
+  // The heading of the label column.
+  svg.appendChild(el("text", {x:12, y:26, "font-size":12, "font-weight":"bold", fill:"#6B6560"}, "Change (finding · host · item)"));
+  // One heading per gate.
+  GATES.forEach((g, k) => svg.appendChild(el("text", {x:270 + k * 105, y:26, "font-size":11.5, "font-weight":"bold", "text-anchor":"middle", fill:"#6B6560"}, g)));
+  // The heading of the status column.
+  svg.appendChild(el("text", {x:690, y:26, "font-size":12, "font-weight":"bold", "text-anchor":"middle", fill:"#6B6560"}, "Status"));
+  // One row per change.
+  FIXES.forEach((f, r) => {
+    // The vertical position of the row.
+    const y = 58 + r * 44;
+    // A light band behind the row; it turns amber when the row is being checked.
+    svg.appendChild(el("rect", {id:"band" + r, x:4, y:y - 18, width:752, height:38, rx:6, fill:"#ffffff", stroke:"#E7E2D8"}));
+    // First label line: finding and host.
+    svg.appendChild(el("text", {x:12, y:y - 2, "font-size":12.5, "font-weight":"bold", fill:"#1C1917"}, f.id + " · " + f.host + " · " + f.cr));
+    // Second label line: the item that is checked.
+    svg.appendChild(el("text", {x:12, y:y + 13, "font-size":10.5, fill:"#6B6560"}, f.item.length > 38 ? f.item.slice(0, 37) + "…" : f.item));
+    // A thin line that joins the four gates of the row.
+    svg.appendChild(el("line", {x1:270, y1:y, x2:585, y2:y, stroke:"#E7E2D8", "stroke-width":3}));
+    // The four gates: grey circles with a question mark until they are checked.
+    GATES.forEach((g, k) => {
+      // The circle of the gate.
+      svg.appendChild(el("circle", {id:"g" + r + "_" + k, cx:270 + k * 105, cy:y, r:13, fill:"#F3EFE8", stroke:"#BDB5AA", "stroke-width":1.5}));
+      // The symbol inside the gate.
+      svg.appendChild(el("text", {id:"t" + r + "_" + k, x:270 + k * 105, y:y + 4.5, "font-size":13, "font-weight":"bold", "text-anchor":"middle", fill:"#6B6560"}, "?"));
+    // End of the loop over the four gates.
+    });
+    // The status pill, empty at the start.
+    svg.appendChild(el("rect", {id:"pill" + r, x:625, y:y - 12, width:130, height:24, rx:12, fill:"#F3EFE8"}));
+    // The status text, empty at the start.
+    svg.appendChild(el("text", {id:"ptxt" + r, x:690, y:y + 4, "font-size":10.5, "font-weight":"bold", "text-anchor":"middle", fill:"#ffffff"}, ""));
+  // End of the loop over the changes.
+  });
+  // The moving token that shows which gate is being checked (hidden at first).
+  svg.appendChild(el("circle", {id:"token", cx:-20, cy:-20, r:6, fill:"#B5440C"}));
+  // The legend line at the bottom.
+  svg.appendChild(el("text", {x:12, y:420, "font-size":10.5, fill:"#6B6560"}, "✓ passed   ✗ failed   ! no result   ? not checked yet   – not applicable · versions compared with the Debian rules (numbers as numbers)"));
+// End of function drawBoard.
+}
+// setGate colours one gate: true = passed, false = failed, "warn" = no result, null = not applicable.
+function setGate(r, k, ok) {
+  // The circle of the gate.
+  const c = $("g" + r + "_" + k), t = $("t" + r + "_" + k);
+  // Green tick, red cross or grey dash.
+  const [fill, sym] = ok === true ? ["#0d8a6a", "✓"] : ok === false ? ["#d03b3b", "✗"] : ok === "warn" ? ["#E0A106", "!"] : ["#BDB5AA", "–"];
+  // Fill the circle.
+  c.setAttribute("fill", fill); c.setAttribute("stroke", fill);
+  // Write the symbol in white.
+  t.textContent = sym; t.setAttribute("fill", "#ffffff");
+  // Move the token onto the gate.
+  const tok = $("token"); tok.setAttribute("cx", 270 + k * 105); tok.setAttribute("cy", 58 + r * 44 - 20);
+// End of function setGate.
+}
+// setStatus fills the status pill of a row.
+function setStatus(r, status) {
+  // Colour of the pill from the status table.
+  $("pill" + r).setAttribute("fill", STATUS_COLOR[status] || "#6B6560");
+  // Text of the pill.
+  $("ptxt" + r).textContent = status;
+// End of function setStatus.
+}
+// focus highlights the row being checked.
+function focus(r) {
+  // Reset every band to white.
+  FIXES.forEach((_, k) => $("band" + k).setAttribute("fill", "#ffffff"));
+  // Colour the current band light amber.
+  if (r >= 0) $("band" + r).setAttribute("fill", "#FFF3CD");
+// End of function focus.
+}
+// addRow adds one line to the change log table and to the results list.
+function addRow(f, status, note) {
+  // The result text joins the status and its note.
+  const res = status + (note ? " — " + note : "");
+  // Keep the row for the CSV export.
+  results.push(["2026-12-15", f.host, f.id, f.change, f.snapshot, f.commit, res]);
+  // Create the table row.
+  const tr = document.createElement("tr");
+  // Fill the seven cells safely (textContent never runs code).
+  results[results.length - 1].forEach((v) => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+  // Add the row to the table.
+  $("rows").appendChild(tr);
+// End of function addRow.
+}
+// build prepares the list of steps; each step is a small function that does one check.
+function build() {
+  // Start with an empty list.
+  steps = [];
+  // First step: explain what is about to happen.
+  steps.push(() => log("Patch verifier — " + FIXES.length + " changes of Lab 2 Part 02, Tue. Dec. 15, 2026", "i"));
+  // Prepare the steps of every change.
+  FIXES.forEach((f, r) => {
+    // The partial results of this change are kept between its steps.
+    const g = {};
+    // Step 1 of the change: load the evidence.
+    steps.push(() => { focus(r); log("LOAD    " + f.cr + " " + f.id + " " + f.host + ": " + f.item); if (!f.planned) log("        before " + f.before + " → after " + f.after + " | fixed in " + f.fixed); });
+    // A planned change has no evidence yet: one status step and nothing else.
+    if (f.planned) {
+      // The status step for a planned change.
+      steps.push(() => { [0, 1, 2, 3].forEach((k) => setGate(r, k, null)); setStatus(r, "PLANNED"); log("STATUS  PLANNED — " + f.planned + "; verify after the change", "s"); addRow(f, "PLANNED", f.planned); });
+      // Nothing else to do for this change.
+      return;
+    // End of the if block.
+    }
+    // Gate 1: is the installed version at least the fixed version?
+    steps.push(() => { g.v = verCmp(f.after, f.fixed) >= 0; setGate(r, 0, g.v); log("VERSION " + f.after + " ≥ " + f.fixed + " → " + (g.v ? "PASS" : "FAIL"), g.v ? "p" : "f"); });
+    // Gate 2: is the fix active (service restarted, computer rebooted)?
+    steps.push(() => { g.a = f.active[0]; setGate(r, 1, g.a); log("ACTIVE  " + f.active[1] + " → " + (g.a ? "PASS" : "FAIL"), g.a ? "p" : "f"); });
+    // Gate 3: does the credentialed re-scan confirm it?
+    steps.push(() => { g.s = f.rescan; const ok = g.s === "clean" ? true : g.s === "found" ? false : "warn"; setGate(r, 2, ok); log("RESCAN  " + f.scan + " → " + (g.s === "clean" ? "PASS" : g.s === "found" ? "FAIL (still reported)" : "NO RESULT (no login)"), g.s === "clean" ? "p" : "f"); });
+    // Gate 4: does the business service still work?
+    steps.push(() => { g.t = f.test[0]; setGate(r, 3, g.t); log("SERVICE " + f.test[1] + " → " + (g.t ? "PASS" : "FAIL"), g.t ? "p" : "f"); });
+    // Final step of the change: decide the status from the four results.
+    steps.push(() => {
+      // The decision follows the order of the gates: the first failure decides.
+      let st, note = "";
+      // The fixed version is not installed: the finding is still open.
+      if (!g.v) { st = "NOT FIXED"; note = "install the fixed version"; }
+      // Installed but not running: restart or reboot first.
+      else if (!g.a) { st = "FIX NOT ACTIVE"; note = "restart or reboot, then check again"; }
+      // The scanner still sees the flaw: another copy or instance remains.
+      else if (g.s === "found") { st = "NOT FIXED"; note = "old copy still on disk: remove it and re-scan"; }
+      // The scanner could not log in: the proof from outside is missing.
+      else if (g.s === "nologin") { st = "FIXED - NOT VERIFIED"; note = "repair the scan login, re-scan"; }
+      // The service is broken: apply the backout plan.
+      else if (!g.t) { st = "BACK OUT"; note = "restore the snapshot or the previous version"; }
+      // Every check passed.
+      else { st = "VERIFIED"; note = "close the finding in the register"; }
+      // Draw the status, write it and add the change log row.
+      setStatus(r, st); log("STATUS  " + st + " — " + note, "s"); addRow(f, st, note);
+    // End of this step.
+    });
+  // End of the loop over the changes.
+  });
+  // Last step: the summary of the night.
+  steps.push(() => {
+    // Remove the highlight and hide the token.
+    focus(-1); $("token").setAttribute("cx", -20);
+    // Count each status.
+    const count = {}; results.forEach((row) => { const k = row[6].split(" — ")[0]; count[k] = (count[k] || 0) + 1; });
+    // Write the summary line.
+    log("SUMMARY " + Object.keys(count).map((k) => k + " " + count[k]).join(" · "), "i");
+    // Remind what to do with the rows that are not verified.
+    log("NEXT    rows not VERIFIED go back into the plan; export the change log", "i");
+  // End of this step.
+  });
+// End of function build.
+}
+// stepOnce runs the next step and stops at the end.
+function stepOnce() {
+  // At the end, stop the timer and report it.
+  if (pos >= steps.length) { stop(); $("status").textContent = "Finished. Restart to run again."; return; }
+  // Run the current step and move to the next one.
+  steps[pos++]();
+  // Show the progress.
+  $("status").textContent = "Step " + pos + " of " + steps.length + (timer ? " — running" : " — paused");
+// End of function stepOnce.
+}
+// toggleRun starts the automatic run or pauses it after the current step.
+function toggleRun() {
+  // If running, pause.
+  if (timer) { stop(); $("status").textContent = "Paused at step " + pos + " of " + steps.length + ". Start resumes from here."; return; }
+  // Otherwise start a timer that runs one step every 900 milliseconds.
+  timer = setInterval(stepOnce, 900);
+  // The button now offers Pause.
+  $("btnRun").textContent = "⏸ Pause";
+  // Step is disabled while the run is automatic.
+  $("btnStep").disabled = true;
+// End of function toggleRun.
+}
+// stop clears the timer and restores the buttons.
+function stop() {
+  // Clear the timer if there is one.
+  if (timer) clearInterval(timer);
+  // Forget the timer.
+  timer = null;
+  // The button offers Start again.
+  $("btnRun").textContent = "▶ Start";
+  // Step is available again.
+  $("btnStep").disabled = false;
+// End of function stop.
+}
+// restart returns everything to the initial state.
+function restart() {
+  // Stop a running timer.
+  stop();
+  // Back to the first step, no results.
+  pos = 0; results = [];
+  // Empty the log and the table.
+  $("log").textContent = ""; $("rows").innerHTML = "";
+  // Draw the empty board and prepare the steps again.
+  drawBoard(); build();
+  // Reset the status line.
+  $("status").textContent = "Press Start or Step.";
+// End of function restart.
+}
+// saveBlob downloads any data as a file.
+function saveBlob(blob, name) {
+  // Create a temporary address for the data.
+  const url = URL.createObjectURL(blob);
+  // Create an invisible link that points to it.
+  const a = document.createElement("a"); a.href = url; a.download = name;
+  // Click the link, then remove it.
+  document.body.appendChild(a); a.click(); a.remove();
+  // Release the temporary address a moment later.
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+// End of function saveBlob.
+}
+// exportCSV saves the change log in the format of part02/change_log.csv.
+function exportCSV() {
+  // The header row of the file.
+  const rows = [["date", "host", "finding", "change", "snapshot", "commit", "result"]].concat(results);
+  // Quote every value and double the quotes inside it (CSV rule).
+  const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  // The BOM at the start helps Excel open accented letters correctly.
+  saveBlob(new Blob(["\ufeff" + csv], {type:"text/csv"}), "change_log.csv");
+// End of function exportCSV.
+}
+// svgText serializes the drawing so that it can be saved.
+function svgText() {
+  // XMLSerializer turns the SVG element into text.
+  return new XMLSerializer().serializeToString($("board"));
+// End of function svgText.
+}
+// downloadSVG saves the drawing as an SVG file.
+function downloadSVG() {
+  // Save the serialized drawing.
+  saveBlob(new Blob([svgText()], {type:"image/svg+xml"}), "c08_ex4_verification_gates.svg");
+// End of function downloadSVG.
+}
+// downloadPNG draws the SVG on a canvas at double size and saves it as a PNG picture.
+function downloadPNG() {
+  // Load the SVG text into an image.
+  const img = new Image();
+  // When the image is ready, draw it on a canvas.
+  img.onload = () => { const c = document.createElement("canvas"); c.width = 1520; c.height = 860; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => saveBlob(b, "c08_ex4_verification_gates.png"), "image/png"); };
+  // The SVG text becomes the source of the image.
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText());
+// End of function downloadPNG.
+}
+// copySource puts the source of the page in the clipboard (with a fallback for older browsers).
+function copySource() {
+  // Message shown when the copy is done.
+  const done = () => $("status").textContent = "The code of the page is in the clipboard.";
+  // Modern browsers: the clipboard interface.
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SOURCE).then(done, fallback);
+  // Older browsers: the fallback.
+  else fallback();
+  // fallback copies through a hidden text area.
+  function fallback() { const t = document.createElement("textarea"); t.value = SOURCE; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); done(); }
+// End of function copySource.
+}
+// When the page opens, draw the board and prepare the steps.
+restart();
+// End of the script.
+</script>
+<!-- End of the body. -->
+</body>
+<!-- End of the document. -->
+</html>

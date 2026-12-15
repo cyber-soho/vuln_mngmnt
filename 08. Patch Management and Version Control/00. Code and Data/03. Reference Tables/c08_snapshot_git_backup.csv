@@ -1,0 +1,4 @@
+﻿Tool,What it saves,What it is for,Its limit
+Snapshot of a VM (virtual machine),the whole virtual machine at one moment,a fast return of the whole system after a failed change,restoring it also removes the patch; it is not a backup; delete it after validation
+Git repository,every version of configuration files and scripts,"who changed what, when and why; undo one change",contains no programs and no business data
+Backup,copies of data on separate storage,"recovery after loss, failure or ransomware",slower to restore; does not show what changed

@@ -1,0 +1,14 @@
+# WEB-01 (Ubuntu 22.04) - dpkg-query -W -f='${Package} ${Version}\n' (excerpt) - Dec. 15, 2026, 20:34
+bash 5.1-6ubuntu1.1
+coreutils 8.32-4.1ubuntu1.2
+curl 7.81.0-1ubuntu1.20
+libc6 2.35-0ubuntu3.10
+libssl3 3.0.2-0ubuntu1.19
+nginx 1.18.0-6ubuntu14.6
+nginx-common 1.18.0-6ubuntu14.6
+openssh-client 1:8.9p1-3ubuntu0.18
+openssh-server 1:8.9p1-3ubuntu0.18
+openssh-sftp-server 1:8.9p1-3ubuntu0.18
+openssl 3.0.2-0ubuntu1.19
+sudo 1.9.9-1ubuntu2.5
+systemd 249.11-0ubuntu3.16

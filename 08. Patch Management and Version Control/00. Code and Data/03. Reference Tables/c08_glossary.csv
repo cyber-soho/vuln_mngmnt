@@ -1,0 +1,57 @@
+﻿lesson,term,definition
+1,corrective measure,the action taken on a confirmed vulnerability to reduce the risk it creates
+1,remediation,"removing the vulnerability itself: patch, code fix or configuration change"
+1,patch,fixed code from the vendor that replaces vulnerable code
+1,code fix,a change in software that the organization writes itself
+1,configuration change,a change of settings that removes a weakness
+1,mitigation,lowering the likelihood or impact while the vulnerability is still present
+1,compensating control,a protection put in place because the fix cannot be applied now; counts only when in place and proven
+1,risk acceptance,"the risk owner’s signed decision to live with a risk for a defined period (reason, residual risk, review date, signature)"
+1,risk transfer,"moving the financial consequence to another party (insurance, contract); the system is unchanged"
+1,risk avoidance,removing the system or activity that creates the risk
+1,exception (exception record),"the owner’s signed decision to miss a due date, with the reason, a compensating control and a new date"
+1,risk owner,the manager accountable for an asset and for the risk it carries
+1,end of support,the date after which the vendor stops publishing fixes for a product
+2,patch management,"identifying, prioritizing, acquiring, installing and verifying patches, updates and upgrades throughout an organization (NIST (National Institute of Standards and Technology) SP (Special Publication) 800-40 Rev. 4)"
+2,preventive maintenance,"regular, planned work that prevents failures; NIST (National Institute of Standards and Technology)’s framing of patching"
+2,security update,an update that fixes one or more vulnerabilities
+2,cumulative update,one package that contains all earlier fixes of a product
+2,out-of-band update,an update published outside the regular schedule for an urgent problem
+2,hotfix,"a small, urgent fix for one specific problem"
+2,upgrade,a move to a new version with new features
+2,firmware update,"new code for a device (appliance, printer, firewall, motherboard)"
+2,security advisory,"the vendor’s document naming the flaw, the affected versions and the fixed version"
+2,Patch Tuesday,"the second Tuesday of each month, Microsoft’s monthly security release"
+2,change management,"the process that records, approves, schedules and reviews changes"
+2,change request (RFC (request for change)),"the form describing a change, its reason, risk, window and backout plan"
+2,standard / normal / emergency change,pre-approved and low risk / approved by the CAB (change advisory board) / approved quickly by the owner because waiting is more dangerous
+2,maintenance window,the agreed time for changes (AmberLoon: Sundays 2:00–4:00 a.m.)
+2,change freeze,a period with no changes (WEB-01 and DB-01: Dec. 19 – Jan. 4)
+2,backout plan,the tested way back to the previous state if a change fails
+2,pilot group / waves,a few systems patched first; the others follow in groups after the pilot is checked
+3,version identification,knowing the exact version of software and comparing it correctly with the fixed version
+3,version control system (VCS),"software that records every change to files with author, date and reason, and can restore any earlier state"
+3,Git,the most widely used version control system
+3,repository,the folder whose history Git records (hidden .git subfolder)
+3,commit,"one recorded state of the files, with identifier, author, date and message"
+3,diff,the list of lines that changed between two commits
+3,tag,a permanent name given to one commit
+3,revert,a new commit that undoes an earlier commit; the history keeps both
+3,semantic versioning,MAJOR.MINOR.PATCH numbering (semver.org)
+3,epoch / upstream version / revision,the three parts of a Debian or Ubuntu package version
+3,backport,a security fix copied into an older version without changing its upstream number
+3,banner,the text a network service announces about itself; often not enough to decide
+3,running kernel,"the kernel in memory now, shown by uname -r; changes only after a reboot"
+3,UBR (Update Build Revision),"Update Build Revision, the last field of a Windows build number"
+3,snapshot,the saved state of a whole virtual machine at one moment
+3,baseline,the approved configuration that every system is compared against
+4,version proof,the command output showing that the installed version is at least the fixed version
+4,fix active,the restart or reboot after which the new code is the code that runs
+4,credentialed re-scan,"the scan task of Lab 1, repeated with login after the change"
+4,service test,a check that the business function still works after the change
+4,apt update / upgrade / full-upgrade,refresh the package lists / install newer versions without removals / also remove packages when needed
+4,kept back,an update held back by apt-get upgrade because it needs a new package or a removal
+4,checksum (hash value),a fixed-length value computed from a file; compared with the vendor’s value to prove the file is intact
+4,winget,"the Windows Package Manager, a command-line tool that installs and upgrades applications"
+4,change log,"one line per change: date, host, finding, change, snapshot, commit, result"
+4,VERIFIED / FIXED – NOT VERIFIED / NOT FIXED,all four checks passed / fix in place but the re-scan could not confirm it / the finding is still present

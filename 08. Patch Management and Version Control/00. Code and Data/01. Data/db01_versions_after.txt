@@ -1,0 +1,19 @@
+# DB-01 (Ubuntu 22.04) - dpkg-query -W -f='${Package} ${Version}\n' (excerpt) - Dec. 15, 2026, 21:07 (after reboot)
+kernel-running 5.15.0-208-generic
+bash 5.1-6ubuntu1.1
+coreutils 8.32-4.1ubuntu1.4
+curl 7.81.0-1ubuntu1.30
+libc6 2.35-0ubuntu3.19
+libssl3 3.0.2-0ubuntu1.31
+linux-generic 5.15.0.208.180
+linux-image-5.15.0-208-generic 5.15.0-208.218
+linux-image-5.15.0-91-generic 5.15.0-91.101
+linux-image-generic 5.15.0.208.180
+mysql-client-8.0 8.0.46-0ubuntu0.22.04.6
+mysql-server-8.0 8.0.46-0ubuntu0.22.04.6
+openssh-client 1:8.9p1-3ubuntu0.18
+openssh-server 1:8.9p1-3ubuntu0.18
+openssh-sftp-server 1:8.9p1-3ubuntu0.18
+openssl 3.0.2-0ubuntu1.31
+sudo 1.9.9-1ubuntu2.7
+systemd 249.11-0ubuntu3.23

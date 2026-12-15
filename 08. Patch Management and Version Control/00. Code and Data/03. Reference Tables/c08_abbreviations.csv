@@ -1,0 +1,65 @@
+﻿abbreviation,meaning
+AEC,Attestation d'études collégiales
+API,application programming interface
+APSB,Adobe Product Security Bulletin
+AWS,Amazon Web Services
+BOD,Binding Operational Directive
+CAB,change advisory board
+CISA,Cybersecurity and Infrastructure Security Agency
+CSV,comma-separated values
+CVE,Common Vulnerabilities and Exposures
+CVSS,Common Vulnerability Scoring System
+CWE,Common Weakness Enumeration
+DMZ,"demilitarized zone, the network zone between the Internet and the internal network"
+EPSS,Exploit Prediction Scoring System
+EST,Eastern Standard Time
+ESU,Extended Security Updates
+FIRST,Forum of Incident Response and Security Teams
+GIF,Graphics Interchange Format
+GRUB,GRand Unified Bootloader
+HR,human resources
+HTML,HyperText Markup Language
+IDOR,insecure direct object reference
+IT,information technology
+JAR,Java archive
+JNDI,Java Naming and Directory Interface
+KB,Knowledge Base article
+KEV,Known Exploited Vulnerabilities
+LTS,long-term support
+MFA,multi-factor authentication
+NAS,network-attached storage
+NIST,National Institute of Standards and Technology
+OOB,out-of-band
+OPC,Office of the Privacy Commissioner of Canada
+OS,operating system
+PDF,Portable Document Format
+PIPEDA,Personal Information Protection and Electronic Documents Act
+PNG,Portable Network Graphics
+PoC,proof of concept
+QoD,Quality of Detection
+RDP,Remote Desktop Protocol
+RFC,request for change
+SemVer,Semantic Versioning
+SHA-256,"Secure Hash Algorithm, 256-bit"
+SHA-512,"Secure Hash Algorithm, 512-bit"
+SIEM,security information and event management
+SIN,social insurance number
+SMB,Server Message Block
+SP,Special Publication
+SQL,Structured Query Language
+SSH,Secure Shell
+SSVC,Stakeholder-Specific Vulnerability Categorization
+SVG,Scalable Vector Graphics
+TCP,Transmission Control Protocol
+TLS,Transport Layer Security
+UBR,Update Build Revision
+URL,uniform resource locator
+USN,Ubuntu Security Notice
+UTC,Coordinated Universal Time
+VCS,version control system
+VM,virtual machine
+VPN,virtual private network
+WAF,web application firewall
+WMI,Windows Management Instrumentation
+WS,office workstations
+XDR,extended detection and response

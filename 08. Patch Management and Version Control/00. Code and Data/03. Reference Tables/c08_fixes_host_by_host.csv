@@ -1,0 +1,8 @@
+﻿Finding · host,Fix in the lab (commands are examples; follow your lab image),Proof to keep
+F-02 · WEB-01 (Ubuntu 22.04),sudo apt update && sudo apt install --only-upgrade openssh-server,dpkg -l openssh-server ≥ 1:8.9p1-3ubuntu0.10 (USN-6859-1)
+F-01 · WEB-01 (Log4j),"find every copy: sudo find / -name 'log4j-core-*.jar' 2>/dev/null; replace with 2.25.6 or 2.26.1 from Apache, checksum verified; restart the store (Log4j security)",only fixed versions found; notes of the forensic triage
+F-05 · DB-01 (kernel),"sudo apt update && sudo apt full-upgrade -y, then reboot",uname -r ≥ 5.15.0-101 (Ubuntu CVE-2024-1086)
+F-06 · FS-01 (Windows Server 2019),"Windows Update: the latest cumulative update, then restart","Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select CurrentBuild, UBR → 17763 and UBR (Update Build Revision) ≥ 9376"
+F-11 · WS-01 to WS-03,winget upgrade -e --id Adobe.Acrobat.Reader.64-bit — WS-01 first (pilot),Help › About ≥ 23.006.20320 (APSB23-34)
+F-08 · NAS-01,"vendor firmware from the vendor’s site, checksum verified — planned for Sunday 4:00 a.m. (CR-07)",firmware version before and after
+"F-03, F-04 · WEB-01",code fixes: the developer ticket (parameterized queries; ownership check on every order),ticket and re-test plan
