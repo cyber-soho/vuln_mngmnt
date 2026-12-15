@@ -1,0 +1,39 @@
+name,url,why,category
+"Cyber.SoHo — Legal Notice, Terms of Use and Acceptable Use Policy (v2.0)",https://cyber-soho.github.io/prevmon/00.01.%20cyber.soho%20-%20legal.html,"Rules for every activity of this course: authorized lab only, synthetic data, confidentiality, academic integrity.",Course
+John Abbott College — Omnivox Léa,https://johnabbott.omnivox.ca,Drop box for Lab 3 and for the Integrative Project report.,Course
+FIRST — Traffic Light Protocol (TLP) 2.0,https://www.first.org/tlp/,"The five sharing labels (RED, AMBER+STRICT, AMBER, GREEN, CLEAR) used to classify the report.",Standards
+FIRST — CVSS v4.0,https://www.first.org/cvss/v4-0/,"The specification of the Common Vulnerability Scoring System, version 4.0; why a score needs its version.",Standards
+FIRST — EPSS,https://www.first.org/epss/,The Exploit Prediction Scoring System: the daily probability that a CVE will be exploited.,Standards
+CISA — Known Exploited Vulnerabilities (KEV) catalog,https://www.cisa.gov/known-exploited-vulnerabilities-catalog,"The list of vulnerabilities exploited in the wild (1,826 entries, version 2026.12.11): the basis of AmberLoon's 7-day rule.",Threat intelligence
+CISA — KEV catalog in JSON,https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json,The machine-readable feed used by the KEV watch of Lab 3 Part 02.,Threat intelligence
+CISA — Stakeholder-Specific Vulnerability Categorization (SSVC),https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc,"The decision tree (Track, Track*, Attend, Act) used in Class 5 to set priorities.",Threat intelligence
+NIST SP 800-40 Rev. 4 — Guide to Enterprise Patch Management Planning,https://csrc.nist.gov/pubs/sp/800/40/r4/final,Patching as planned preventive maintenance (April 2022).,Standards
+NIST SP 800-55 Vol. 1 — Measurement Guide for Information Security,https://csrc.nist.gov/pubs/sp/800/55/v1/final,"How to identify, define and select security measures (December 2024): the basis of Lesson 3.",Standards
+NIST SP 800-61 Rev. 3 — Incident Response Recommendations (CSF 2.0 Community Profile),https://csrc.nist.gov/pubs/sp/800/61/r3/final,"The current NIST incident response guide (April 2025), used to update the response plan in Lab 3 Part 02.",Standards
+NIST Cybersecurity Framework (CSF) 2.0,https://www.nist.gov/cyberframework,The framework in which SP 800-61 Rev. 3 places incident response.,Standards
+NIST — National Vulnerability Database (NVD),https://nvd.nist.gov/,"CVE details, CVSS vectors and references.",Threat intelligence
+CVE Program,https://www.cve.org/,The official list of CVE records.,Threat intelligence
+MITRE — Common Weakness Enumeration (CWE),https://cwe.mitre.org/,"The list of weakness types used in the identifier field (CWE-89, CWE-639…).",Threat intelligence
+CIS Critical Security Control 7 — Continuous Vulnerability Management (v8.1),https://www.cisecurity.org/controls/continuous-vulnerability-management,Continuous assessment and tracking of vulnerabilities across all enterprise assets.,Standards
+OWASP Web Security Testing Guide — Reporting,https://owasp.org/www-project-web-security-testing-guide/stable/5-Reporting/,"A recommended structure for test reports: executive summary, findings, appendices.",Standards
+Canadian Centre for Cyber Security — Developing your incident response plan (ITSAP.40.003),https://www.cyber.gc.ca/en/guidance/developing-your-incident-response-plan-itsap40003,Government of Canada guidance used in Lab 3 Part 02.,Canada and Québec
+Commission d'accès à l'information du Québec (CAI),https://www.cai.gouv.qc.ca/,"Québec's privacy regulator (Law 25): confidentiality incidents, register and notification.",Canada and Québec
+Tenable — Nessus,https://www.tenable.com/products/nessus,The scanner of Lab 1 (Nessus Essentials Plus for education).,Tools
+Greenbone — Community Edition (OpenVAS),https://www.greenbone.net/en/,The free scanner of Lab 1; used again for the re-scan of Lab 3 Part 03.,Tools
+Wazuh — documentation (4.14),https://documentation.wazuh.com/current/index.html,The open-source SIEM and XDR platform used in Lab 3.,Tools
+Wazuh — Quickstart (installation assistant),https://documentation.wazuh.com/current/quickstart.html,Requirements and the one-command installation of Lab 3 Part 01.,Tools
+Wazuh — Virtual machine (OVA),https://documentation.wazuh.com/current/deployment-options/virtual-machine/virtual-machine.html,The ready-to-import Wazuh 4.14.11 appliance (Lab 3 option A).,Tools
+Wazuh — Custom rules,https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html,Where and how to write local rules (ID 100000–120000).,Tools
+OWASP DefectDojo,https://owasp.org/www-project-defectdojo/,"Open-source platform that imports scanner results, tracks findings and produces reports.",Tools
+DefectDojo — source code,https://github.com/DefectDojo/django-DefectDojo,The GitHub repository of DefectDojo (BSD 3-Clause).,Tools
+OpenCVE,https://www.opencve.io/,Open-source CVE monitoring with alerts by vendor and product.,Tools
+Security Onion,https://securityonionsolutions.com/,Free and open platform for monitoring and log management (alternative to Wazuh).,Tools
+Graylog,https://graylog.org/,Log management with an open edition (alternative for alerting).,Tools
+Suricata,https://suricata.io/,Open-source network intrusion detection engine.,Tools
+Lynis (CISOfy),https://cisofy.com/lynis/,"Open-source hardening audit of Linux systems, to re-check baselines in Lab 3 Part 03.",Tools
+OpenSCAP,https://www.open-scap.org/,Open-source configuration compliance checks (checked on VirusTotal on Dec. 12 and on Google Safe Browsing on Dec. 13).,Tools
+Kali Linux,https://www.kali.org/,The scanner virtual machine of the course.,Tools
+VirtualBox,https://www.virtualbox.org/,The hypervisor of the lab environment.,Tools
+Python,https://www.python.org/,Runs Examples 1 and 2.,Tools
+LibreOffice,https://www.libreoffice.org/,Free office suite to open the workbook and convert the report.,Tools
+VirusTotal,https://www.virustotal.com/,"Check any link or downloaded file before you open it (Legal Notice, Annex C).",Course

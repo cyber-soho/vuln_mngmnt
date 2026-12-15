@@ -1,0 +1,76 @@
+abbreviation,meaning
+AEC,attestation d'études collégiales
+AI,artificial intelligence
+API,application programming interface
+AWS,Amazon Web Services
+BSD,Berkeley Software Distribution
+CAB,change advisory board
+CAI,Commission d'accès à l'information du Québec
+CEO,chief executive officer
+CIS,Center for Internet Security
+CISA,Cybersecurity and Infrastructure Security Agency
+CPU,central processing unit
+CSF,Cybersecurity Framework
+CSS,Cascading Style Sheets
+CSV,comma-separated values
+CTI,cyber threat intelligence
+CVE,Common Vulnerabilities and Exposures
+CVSS,Common Vulnerability Scoring System
+CWE,Common Weakness Enumeration
+DMZ,demilitarized zone
+EDR,endpoint detection and response
+EPSS,Exploit Prediction Scoring System
+EST,Eastern Standard Time
+ESU,Extended Security Updates
+FIM,file integrity monitoring
+FIRST,Forum of Incident Response and Security Teams
+FTP,File Transfer Protocol
+GB,gigabytes
+GIF,Graphics Interchange Format
+GNU,"GNU's Not Unix, the free-software project"
+HTML,HyperText Markup Language
+HTTP,Hypertext Transfer Protocol
+ID,identifier
+IDOR,insecure direct object reference
+IP,Internet Protocol
+ISO,International Organization for Standardization
+IT,information technology
+JSON,JavaScript Object Notation
+KEV,Known Exploited Vulnerabilities
+KPI,key performance indicator
+MCQ,multiple-choice question
+MD,Markdown
+MSQ,multiple-select question
+MTTR,mean time to remediate
+NAS,network-attached storage
+NIST,National Institute of Standards and Technology
+NVD,National Vulnerability Database
+OS,operating system
+OVA,Open Virtual Appliance
+OWASP,Open Worldwide Application Security Project
+PC,personal computer
+PDF,Portable Document Format
+PNG,Portable Network Graphics
+RAM,random-access memory
+RDP,Remote Desktop Protocol
+SHA,Secure Hash Algorithm
+SIEM,security information and event management
+SLA,service level agreement
+SMB,Server Message Block
+SP,Special Publication
+SQL,Structured Query Language
+SSH,Secure Shell
+SSVC,Stakeholder-Specific Vulnerability Categorization
+SVG,Scalable Vector Graphics
+TCP,Transmission Control Protocol
+TLP,Traffic Light Protocol
+TLS,Transport Layer Security
+URL,Uniform Resource Locator
+UTC,Coordinated Universal Time
+VM,virtual machine
+WMI,Windows Management Instrumentation
+WSL,Windows Subsystem for Linux
+WSTG,Web Security Testing Guide
+XDR,extended detection and response
+XLSX,Excel workbook format
+ZIP,compressed archive format

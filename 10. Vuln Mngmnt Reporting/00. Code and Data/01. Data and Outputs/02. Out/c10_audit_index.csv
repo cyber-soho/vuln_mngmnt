@@ -1,0 +1,12 @@
+id,status,date,record,evidence,evidence_ok
+F-01,Closed - verified,2026-12-16,CR-01,Re-scan T2-R on 2026-12-16: no log4j-core 2.14.1 file and no Log4j finding (old copy in /opt/store/backup/lib removed),yes
+F-02,Closed - verified,2026-12-15,CR-02,Re-scan T2-R on 2026-12-15 with login: openssh-server 1:8.9p1-3ubuntu0.18 installed (fixed in 0.10 by USN-6859-1),yes
+F-05,Closed - verified,2026-12-15,CR-03,uname -r = 5.15.0-208-generic after the reboot of 2026-12-15 21:02; re-scan T3-R clean with login,yes
+F-06,Closed - verified,2026-12-15,CR-04,Build 17763.9625 (KB5143582) on 2026-12-15; re-scan T3-R clean with login,yes
+F-07,Closed - verified,2026-12-16,FW-01 rule R3 removed,External re-test from 198.51.100.25 on 2026-12-16: TCP 3389 filtered after rule R3 was removed,yes
+F-09,Closed - verified,2026-12-16,-,Re-test on 2026-12-16: default password refused; Telnet and FTP closed,yes
+F-10,Exception,see record,EX-F-10 (ends 2027-03-31),Both PCs isolated by FW-01 since 2026-12-16 (warehouse paths 10 -> 4 ports); exception signed until 2027-03-31,yes
+N-01,Closed - verified,2026-12-16,-,Re-test on 2026-12-16: RequireSecuritySignature = True; SMBv1 server removed,yes
+N-03,Closed - verified,2026-12-16,-,Re-test on 2026-12-16: net.ipv4.tcp_timestamps = 0; DB-01 baseline at 93 %,yes
+N-04,Risk accepted,see record,AC-N-04 (review 2027-06-03),AC-N-04 signed on 2026-12-16: the setting does not exist on the appliance; review on 2027-06-03,yes
+N-05,False positive,2026-12-05,-,Checked on 2026-12-05: package 1:8.9p1-3ubuntu0.13 >= fixed 0.10 (USN-6859-1); the banner alone was misleading,yes

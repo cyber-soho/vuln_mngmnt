@@ -1,0 +1,11 @@
+part,date,task,deliverable
+01,"Jan. 5, 2027",Install the Wazuh server (OVA or installation assistant) and change the admin password,part01/install_log.md
+01,"Jan. 5, 2027",Enroll the agents of WEB-01 and DB-01; screenshot of the agents list,part01/agents.md
+01,"Jan. 5, 2027",Add rule 100100 (Log4Shell-style string) and test it with wazuh-logtest,part01/local_rules.xml
+01,"Jan. 5, 2027","Trigger alerts A1 (web string), A2 (SSH brute force) and A3 (file integrity /etc/ssh)",part01/alert_tests.md
+02,"Jan. 6, 2027",Write the vulnerability playbook in the incident response plan,part02/IR_plan_update.md
+02,"Jan. 6, 2027",Run the KEV watch and record the matches with the inventory,part02/kev_watch.txt
+02,"Jan. 6, 2027",Answer the zero-day tabletop exercise,part02/zero_day_tabletop.md
+03,"Jan. 12, 2027","Snapshots, then full re-scan of the 13 designated targets",part03/rescan/
+03,"Jan. 12, 2027",Before/after comparison with Example 3; register updated and checked with Example 2,part03/before_after.csv
+03,"Jan. 12, 2027","Validation report: effectiveness, impact on operations, conformity",part03/validation_report.md

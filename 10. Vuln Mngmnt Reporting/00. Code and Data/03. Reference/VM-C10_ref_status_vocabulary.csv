@@ -1,0 +1,10 @@
+status,meaning,what must exist
+Open,confirmed; no fix applied yet,an owner and a due date
+Scheduled,the fix is approved for a dated window,the change request and its window
+Mitigated,an interim control lowers the risk; the flaw is still there,"the control, its proof, the plan of the permanent fix"
+Fixed - not verified,the fix is applied but not yet proven,the date of the fix and the planned check
+Closed - verified,an independent check proves the fix,"the verification date, method and evidence"
+Exception,"the owner accepts to miss the due date, with a control and an end date",a signed record EX-...
+Risk accepted,the owner accepts the risk; no fix planned for now,a signed record AC-... and a review date
+False positive,"the tool was wrong, and this is proven",the proof (for example a package version)
+Unconfirmed,cannot be confirmed or rejected yet,who must answer (for example the vendor)

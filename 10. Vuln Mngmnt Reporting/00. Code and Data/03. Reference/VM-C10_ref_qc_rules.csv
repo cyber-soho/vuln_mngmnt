@@ -1,0 +1,11 @@
+rule,level,test,example in the draft
+R1,ERROR,"required fields (id, asset, title, identifier, status) are not empty",-
+R2,ERROR,the status comes from the vocabulary of nine words,F-11 written 'Closed'
+R3,ERROR,a CVSS score is written with its version,F-02: 8.1 without version
+R4,ERROR,open work has an owner and a due date,"F-12: no owner, no due date"
+R5,ERROR,'Closed' has a verification date,F-11: no verification date
+R6,ERROR,an exception or acceptance has its EX-/AC- record,-
+R7,ERROR,the filled fields match the register,F-11: Closed vs Fixed - not verified
+R8,WARNING,the evidence is specific (25 characters and a date or version),F-02: 'patched'
+R9,WARNING,open work due within 3 days of the cut-off,F-03: due Dec. 20
+R10,WARNING,late open work without an exception record,F-11 in the corrected table
