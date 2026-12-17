@@ -1,9 +1,0 @@
-metric,value,definition
-confirmed_findings,16,entries minus false positives and unconfirmed (cut-off 2026-12-18)
-closed_verified,8,status Closed - verified
-mttr_days,12.1,mean days from detection to verified closure (closed findings only)
-closed_on_time_pct,62.5,closed on or before the due date / closed
-kev_closed_within_7_days,0 of 5,KEV findings verified within 7 days of detection
-risk_removed_pct,51,risk points of closed findings / risk points of all confirmed findings
-open_risk_points,104,risk points not yet removed (mitigated - scheduled - accepted included)
-overdue_open_items,2,not closed and due date before the cut-off

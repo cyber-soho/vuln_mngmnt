@@ -1,9 +1,0 @@
-id,rule,level,message
-F-02,R3,ERROR,CVSS 8.1 has no version
-F-02,R8,WARNING,evidence 'patched' is too vague
-F-03,R9,WARNING,due in 2 day(s) and not closed
-F-11,R2,ERROR,status 'Closed' is not in the vocabulary
-F-11,R5,ERROR,closed without a verification date
-F-11,R7,ERROR,status 'Closed' differs from the register 'Fixed - not verified'
-F-12,R4,ERROR,open work without an owner
-F-12,R4,ERROR,open work without a due date

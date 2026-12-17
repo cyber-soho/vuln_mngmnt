@@ -1,9 +1,0 @@
-measure,definition,"AmberLoon value (cut-off Dec. 18, 2026)"
-confirmed findings,entries minus false positives and unconfirmed entries,16
-closed and verified,status Closed - verified,8
-MTTR (mean time to remediate),sum of days from detection to verified closure / number of closed findings,97 / 8 = 12.1 days
-on-time rate,closed on or before the due date / closed,5 of 8 (62.5 %)
-KEV rule,KEV findings verified within 7 days of detection / KEV findings,0 of 5
-risk removed,risk points of closed findings / risk points of all confirmed findings,108 of 212 (51 %)
-open risk,"risk points not yet removed (mitigated, scheduled, accepted included)",104
-overdue open items,not closed and due before the cut-off,"2 (F-10 with EX-F-10, F-11)"
