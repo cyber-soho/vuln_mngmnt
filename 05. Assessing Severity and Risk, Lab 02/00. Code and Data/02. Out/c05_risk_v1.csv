@@ -1,0 +1,17 @@
+id,asset,cvss_version,reported,computed,severity,likelihood,impact,risk,risk_band
+F-01,WEB-01,3.1,10.0,10.0,Critical,5,5,25,Critical
+F-02,WEB-01,3.1,8.1,8.1,High,4,5,20,Critical
+F-03,WEB-01,3.1,9.8,9.8,Critical,5,5,25,Critical
+F-04,WEB-01,3.1,6.5,6.5,Medium,4,4,16,Critical
+F-05,DB-01,3.1,7.8,7.8,High,2,5,10,High
+F-06,FS-01,3.1,8.8,8.8,High,3,4,12,High
+F-07,FS-01,analyst,8.0,,High,4,4,16,Critical
+F-08,NAS-01,3.1,6.5,6.5,Medium,2,4,8,Medium
+F-09,PRN-01,3.1,5.3,5.3,Medium,3,2,6,Medium
+F-10,WH-PC,3.1,10.0,8.8,Critical,4,3,12,High
+F-11,WS,3.1,7.8,7.8,High,3,3,9,Medium
+F-12,CLOUD-S3,3.1,7.5,7.5,High,5,4,20,Critical
+N-01,FS-01,3.1,5.3,5.3,Medium,3,3,9,Medium
+N-02,DC-01,2.0,4.3,4.3,Medium,1,4,4,Low
+N-03,DB-01,2.0,2.6,2.6,Low,1,1,1,Low
+N-04,NAS-01,2.0,2.6,2.6,Low,1,1,1,Low

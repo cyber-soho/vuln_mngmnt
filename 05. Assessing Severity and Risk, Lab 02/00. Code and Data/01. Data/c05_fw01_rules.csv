@@ -1,0 +1,13 @@
+rule,from,to,port,action,comment
+R1,Internet,FW-01,22,allow,vendor support access added in 2023
+R2,Internet,WEB-01,443,allow,online store (NAT 203.0.113.10:443)
+R3,Internet,FS-01,3389,allow,remote work 2024 (NAT 203.0.113.10:3389)
+R4,Internet,WEB-01,22,allow,web developer access (NAT 203.0.113.10:2222)
+R5,DMZ,DB-01,3306,allow,store application to its database
+R6,DMZ,DB-01,22,allow,admin convenience - no change ticket
+R7,Office,Servers,445|53|88|389|636,allow,file shares and directory services
+R8,Office,PRN-01,80|443|9100,allow,printing and printer web page
+R9,Warehouse,Servers,any,allow,TEMP-2024 inventory sync
+R10,Servers,Internet,443,allow,operating system and antivirus updates
+R11,Admin,any,any,allow,admin network (SCN-01 and IT laptops)
+R99,any,any,any,deny,default deny (last rule)

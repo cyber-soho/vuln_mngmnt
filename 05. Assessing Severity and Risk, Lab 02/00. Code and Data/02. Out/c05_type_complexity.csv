@@ -1,0 +1,17 @@
+id,asset,cwe,type,barriers,complexity,gain
+F-01,WEB-01,CWE-917,Injection,none,Low,remote code execution
+F-02,WEB-01,CWE-364,Race condition,AC:H,Moderate,remote code execution as root
+F-03,WEB-01,CWE-89,Injection,none,Low,read and change the customer database
+F-04,WEB-01,CWE-639,Broken access control,PR:L,Moderate,read other customers' orders (personal information)
+F-05,DB-01,CWE-416,Memory-safety error,AV:L; PR:L,High,local privilege escalation to root
+F-06,FS-01,CWE-77,Injection,UI:R,Moderate,code execution and security-feature bypass
+F-07,FS-01,CWE-668,Exposure / misconfiguration,valid credentials needed,Moderate,interactive login with a stolen or guessed password
+F-08,NAS-01,CWE-1104,Outdated component,none,Low,read and change the appliance settings
+F-09,PRN-01,CWE-1392,Authentication weakness,none,Low,"administrator access to the printer (address book, scan-to-e-mail settings)"
+F-10,WH-PC,CWE-1104,Outdated component,UI:R,Moderate,code execution when a user opens a crafted file
+F-11,WS,CWE-787,Memory-safety error,AV:L; UI:R,High,code execution as the user who opens the PDF
+F-12,CLOUD-S3,CWE-732,Exposure / misconfiguration,none,Low,download of customer order exports
+N-01,FS-01,CWE-300,Weak protocol configuration,none,Low,act on the server with a relayed identity
+N-02,DC-01,CWE-327,Cryptographic weakness,AC:M,Moderate,possible reading of limited protected data
+N-03,DB-01,CWE-200,Information disclosure,AC:H,Moderate,information for reconnaissance only
+N-04,NAS-01,CWE-200,Information disclosure,AC:H,Moderate,information for reconnaissance only

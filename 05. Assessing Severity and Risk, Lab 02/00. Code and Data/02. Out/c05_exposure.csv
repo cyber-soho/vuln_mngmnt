@@ -1,0 +1,11 @@
+service,zone,reached_from,needed_by,extra_paths,findings,context
+FW-01:22,Edge,"Internet(R1) Admin(R11)",Admin,"Internet(R1)",N-06,none
+WEB-01:443,DMZ,"Internet(R2) Admin(R11)",Internet,"",F-01 F-03 F-04,none
+WEB-01:22,DMZ,"Internet(R4) Admin(R11)",Admin,"Internet(R4)",F-02,none
+DB-01:3306,Servers,"DMZ(R5) Warehouse(R9) Admin(R11)",DMZ,"Warehouse(R9)",-,none
+DB-01:22,Servers,"DMZ(R6) Warehouse(R9) Admin(R11)",Admin,"DMZ(R6) Warehouse(R9)",F-05 N-03,+1 via DMZ(R6) Warehouse(R9)
+FS-01:3389,Servers,"Internet(R3) Warehouse(R9) Admin(R11)",Admin,"Internet(R3) Warehouse(R9)",F-07,exposure internet via Internet(R3)
+FS-01:445,Servers,"Office(R7) Warehouse(R9) Admin(R11)",Office,"Warehouse(R9)",N-01,+1 via Warehouse(R9)
+DC-01:636,Servers,"Office(R7) Warehouse(R9) Admin(R11)",Office,"Warehouse(R9)",N-02,+1 via Warehouse(R9)
+NAS-01:443,Servers,"Warehouse(R9) Admin(R11)",Admin,"Warehouse(R9)",F-08 N-04,+1 via Warehouse(R9)
+PRN-01:443,Office,"Office(R8) Admin(R11)",Admin,"Office(R8)",F-09,none

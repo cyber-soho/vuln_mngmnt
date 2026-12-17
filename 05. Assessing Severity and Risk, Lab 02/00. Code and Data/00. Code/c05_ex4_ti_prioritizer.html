@@ -1,0 +1,502 @@
+<!--
+=====================================================================================
+c05_ex4_ti_prioritizer.html  -  Example 4, Class 5 (Tue., Dec. 8, 2026)
+420-D05-AB Vulnerability Management - Cyber.SoHo Educational Hub
+
+TASK
+  A page that runs in any browser, without Internet access. For each of the 16 confirmed
+  findings of AmberLoon Outfitters Inc. it shows the threat-intelligence evidence (CISA
+  KEV catalog 2026.12.07, FIRST EPSS of Dec. 6-8, 2026, the SSVC decision points of the
+  CVE record), walks the CISA SSVC decision tree (Track, Track*, Attend, Act), shows the
+  timeline that BOD 26-04 would give a U.S. federal agency (for comparison only), sets
+  AmberLoon's priority (P1-P4) and due date, draws the plan on a timeline, lists the
+  items due tonight and exports out/c05_remediation_plan.csv.
+
+HOW IT IS RELATED TO THE LECTURE
+  Lesson 4: threat intelligence answers "is it exploited, and is it likely to be?";
+  the decision tree turns evidence into an action level; AmberLoon's policy turns the
+  action into a date; priority says what to start, the due date what to finish.
+
+WHERE IT IS USED LATER
+  Lab 2 Part 01 (deliverable: the prioritized remediation plan), Lab 2 Parts 02 and 03
+  (the order of patching and hardening), report on Day 10, Lab 3 on Day 13.
+
+LEGAL NOTICE
+  Educational material - Cyber.SoHo / Asen Grozdanov. (c) 2026 Cyber.SoHo. All rights
+  reserved. The page contacts no system. Assets, versions and statuses are fictional;
+  CVE, KEV, EPSS and SSVC values are real and dated. Full terms:
+  https://cyber-soho.github.io/prevmon/00.01.%20cyber.soho%20-%20legal.html
+=====================================================================================
+-->
+<!-- The document type declaration makes the browser use standards mode. -->
+<!DOCTYPE html>
+<!-- The root element; lang="en" tells screen readers the language of the page. -->
+<html lang="en">
+<!-- The head holds information about the page, not visible content. -->
+<head>
+<!-- UTF-8 encoding so that accented characters display correctly. -->
+<meta charset="utf-8">
+<!-- Scale the page to the width of the device. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The title shown in the browser tab. -->
+<title>Example 4 - Threat-intelligence check and SSVC prioritizer (AmberLoon, Dec. 8, 2026)</title>
+<!-- The style sheet: a light theme with the course colours. -->
+<style>
+/* Variables: paper background, ink, teal, rust and the colours of the four CISA levels. */
+:root{--paper:#FAF7F2;--ink:#1C1917;--teal:#0E7C7B;--tl:#E4F2F1;--rust:#B5440C;--line:#E7E2D8;--act:#9e1b1b;--attend:#ec7014;--trackstar:#d8b100;--track:#4a7fb5}
+/* The page: system font, paper background, no margin. */
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+/* The header bar: white, with a bottom border; it stays at the top while scrolling. */
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:2}
+/* The title in the header. */
+header h1{font-size:16px;margin:0 auto 0 0;color:#0A5F5E}
+/* The buttons: teal border, white background. */
+button{font:inherit;font-size:13px;border:1px solid var(--teal);background:#fff;color:#0A5F5E;border-radius:6px;padding:5px 10px;cursor:pointer}
+/* The main button (Start / Pause) is filled. */
+button.main{background:var(--teal);color:#fff}
+/* The status text next to the buttons. */
+#status{font-size:12.5px;color:#6B6560;min-width:150px}
+/* Two columns: execution window on the left, visualization on the right. */
+main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(420px,1.25fr);gap:12px;padding:12px 16px}
+/* On narrow screens, one column. */
+@media(max-width:980px){main{grid-template-columns:1fr}}
+/* Cards for the two areas. */
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+/* Titles of the cards. */
+section h2{font-size:14px;margin:0 0 6px;color:#0A5F5E}
+/* The execution window: monospace text that scrolls. */
+#log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;height:520px;overflow:auto;background:#fffdf9;border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap}
+/* Each line of the log; the current one is highlighted. */
+#log div{padding:1px 3px;border-radius:3px}
+/* The last line written is the current step. */
+#log div.now{background:#FFF3CD}
+/* The SVG drawings take the full width of their card. */
+svg{width:100%;height:auto;display:block}
+/* Small explanation text under each drawing. */
+.cap{font-size:12px;color:#6B6560;margin:4px 2px 8px}
+</style>
+<!-- End of the head. -->
+</head>
+<!-- The visible part of the page. -->
+<body>
+<!-- The header with the title and the controls. -->
+<header>
+<!-- Title of the example. -->
+<h1>Example 4 - Threat intelligence + SSVC -> AmberLoon's plan (Dec. 8, 2026)</h1>
+<!-- Start / Pause: one button that toggles between the two states. -->
+<button id="run" class="main" onclick="toggleRun()">Start</button>
+<!-- Step: execute exactly one step. -->
+<button onclick="pause(); stepOnce()">Step</button>
+<!-- Restart: clear everything and go back to step 1. -->
+<button onclick="restart()">Restart</button>
+<!-- Copy: copy the complete source of this page. -->
+<button onclick="copySource()">Copy code</button>
+<!-- Export: download the plan as a CSV file. -->
+<button onclick="exportCSV()">Export plan (CSV)</button>
+<!-- Speed of the automatic run, in milliseconds per step. -->
+<label style="font-size:12.5px">speed <select id="speed" onchange="if(timer){pause();run();}"><option value="1500">slow</option><option value="800" selected>normal</option><option value="300">fast</option></select></label>
+<!-- The status text: which step, how many in total. -->
+<span id="status">ready</span>
+<!-- End of the header. -->
+</header>
+<!-- The two working areas. -->
+<main>
+<!-- Left: the execution window. -->
+<section><h2>Execution window (every step stays here; pause to discuss it)</h2><div id="log"></div></section>
+<!-- Right: the two drawings. -->
+<section>
+<!-- Title of the first drawing. -->
+<h2>CISA SSVC decision path of the current finding</h2>
+<!-- The decision tree is drawn by JavaScript inside this SVG element. -->
+<svg id="tree" viewBox="0 0 760 300" role="img" aria-label="SSVC decision path"></svg>
+<!-- Explanation of the drawing. -->
+<div class="cap">Four decision points, read from left to right; the highlighted boxes are the values of the current finding, the last box is CISA's level.</div>
+<!-- Title of the second drawing. -->
+<h2>AmberLoon's plan: due dates by priority (P1 to P4)</h2>
+<!-- The timeline is drawn inside this SVG element. -->
+<svg id="plan" viewBox="0 0 760 300" role="img" aria-label="Remediation timeline"></svg>
+<!-- Explanation of the timeline. -->
+<div class="cap">Each dot is a finding at its due date (AmberLoon policy: KEV 7 days; otherwise Critical 15, High 30, Medium 90, Low 180 days from detection). A black ring means due today or earlier. Colours: Critical dark red, High orange, Medium gold, Low blue.</div>
+<!-- End of the right area. -->
+</section>
+<!-- End of the working areas. -->
+</main>
+<!-- The program. -->
+<script>
+// The day of the analysis: Tuesday, December 8, 2026 (dates are written in UTC to avoid time-zone shifts).
+const TODAY = new Date('2026-12-08T00:00:00Z');
+// AmberLoon's policy from Class 1: days allowed per severity band, and 7 days for any KEV entry.
+const POLICY = {KEV: 7, Critical: 15, High: 30, Medium: 90, Low: 180};
+// The 16 confirmed findings with the evidence collected in Lessons 1 to 4 (one object per finding).
+const FINDINGS = [
+// F-01 on WEB-01 (criticality 5): Log4j 2.14.1 in the store; risk after Lesson 3 = 5 x 5 = 25.
+{id:'F-01', asset:'WEB-01', what:"Log4j 2.14.1 in the store", score:10.0, sev:'Critical', R:25, band:'Critical', kev:'2021-12-10', epss:[0.99999, 1.0, '2026-12-07'], expl:'active', auto:'yes', ti:'total', crit:5, exposed:'yes', detected:'2026-12-01', measure:'patch'},
+// F-02 on WEB-01 (criticality 5): OpenSSH package below 3ubuntu0.10; risk after Lesson 3 = 4 x 5 = 20.
+{id:'F-02', asset:'WEB-01', what:"OpenSSH package below 3ubuntu0.10", score:8.1, sev:'High', R:20, band:'Critical', kev:null, epss:[0.99506, 0.99944, '2026-12-08'], expl:'public poc', auto:'no', ti:'total', crit:5, exposed:'yes', detected:'2026-12-01', measure:'patch'},
+// F-03 on WEB-01 (criticality 5): SQL injection, search plug-in; risk after Lesson 3 = 5 x 5 = 25.
+{id:'F-03', asset:'WEB-01', what:"SQL injection, search plug-in", score:9.8, sev:'Critical', R:25, band:'Critical', kev:null, epss:null, expl:'public poc', auto:'yes', ti:'total', crit:5, exposed:'yes', detected:'2026-12-05', measure:'code fix'},
+// F-04 on WEB-01 (criticality 5): portal shows other customers' orders; risk after Lesson 3 = 4 x 4 = 16.
+{id:'F-04', asset:'WEB-01', what:"portal shows other customers' orders", score:6.5, sev:'Medium', R:16, band:'Critical', kev:null, epss:null, expl:'public poc', auto:'yes', ti:'partial', crit:5, exposed:'yes', detected:'2026-12-05', measure:'code fix'},
+// F-05 on DB-01 (criticality 5): kernel below 5.15.0-101.111; risk after Lesson 3 = 3 x 5 = 15. Context +1 (Example 3).
+{id:'F-05', asset:'DB-01', what:"kernel below 5.15.0-101.111", score:7.8, sev:'High', R:15, band:'Critical', kev:'2024-05-30', epss:[0.28455, 0.98181, '2026-12-08'], expl:'active', auto:'no', ti:'total', crit:5, exposed:'no', detected:'2026-12-05', measure:'patch'},
+// F-06 on FS-01 (criticality 4): October 2026 update missing; risk after Lesson 3 = 3 x 4 = 12.
+{id:'F-06', asset:'FS-01', what:"October 2026 update missing", score:8.8, sev:'High', R:12, band:'High', kev:'2026-10-13', epss:[0.13093, 0.96479, '2026-12-08'], expl:'active', auto:'no', ti:'total', crit:4, exposed:'no', detected:'2026-12-01', measure:'patch'},
+// F-07 on FS-01 (criticality 4): RDP published to the Internet; risk after Lesson 3 = 4 x 4 = 16.
+{id:'F-07', asset:'FS-01', what:"RDP published to the Internet", score:8.0, sev:'High', R:16, band:'Critical', kev:null, epss:null, expl:'public poc', auto:'yes', ti:'total', crit:4, exposed:'yes', detected:'2026-12-05', measure:'configuration'},
+// F-08 on NAS-01 (criticality 4): old backup-appliance firmware; risk after Lesson 3 = 3 x 4 = 12. Context +1 (Example 3).
+{id:'F-08', asset:'NAS-01', what:"old backup-appliance firmware", score:6.5, sev:'Medium', R:12, band:'High', kev:null, epss:null, expl:'none', auto:'no', ti:'total', crit:4, exposed:'no', detected:'2026-12-05', measure:'patch'},
+// F-09 on PRN-01 (criticality 2): printer default password; risk after Lesson 3 = 3 x 2 = 6.
+{id:'F-09', asset:'PRN-01', what:"printer default password", score:5.3, sev:'Medium', R:6, band:'Medium', kev:null, epss:null, expl:'public poc', auto:'yes', ti:'total', crit:2, exposed:'no', detected:'2026-12-05', measure:'configuration'},
+// F-10 on WH-PC (criticality 3): Windows 10 without ESU; risk after Lesson 3 = 4 x 3 = 12.
+{id:'F-10', asset:'WH-PC', what:"Windows 10 without ESU", score:10.0, sev:'Critical', R:12, band:'High', kev:'2026-10-13', epss:[0.13093, 0.96479, '2026-12-08'], expl:'active', auto:'no', ti:'total', crit:3, exposed:'no', detected:'2026-12-01', measure:'isolate'},
+// F-11 on WS (criticality 3): PDF reader 23.003.20284; risk after Lesson 3 = 3 x 3 = 9.
+{id:'F-11', asset:'WS', what:"PDF reader 23.003.20284", score:7.8, sev:'High', R:9, band:'Medium', kev:'2023-09-14', epss:[0.11172, 0.96081, '2026-12-08'], expl:'active', auto:'no', ti:'total', crit:3, exposed:'no', detected:'2026-12-05', measure:'patch'},
+// F-12 on CLOUD-S3 (criticality 4): public order-export bucket; risk after Lesson 3 = 5 x 4 = 20.
+{id:'F-12', asset:'CLOUD-S3', what:"public order-export bucket", score:7.5, sev:'High', R:20, band:'Critical', kev:null, epss:null, expl:'public poc', auto:'yes', ti:'total', crit:4, exposed:'yes', detected:'2026-12-05', measure:'configuration'},
+// N-01 on FS-01 (criticality 4): SMB signing not required; risk after Lesson 3 = 4 x 3 = 12. Context +1 (Example 3).
+{id:'N-01', asset:'FS-01', what:"SMB signing not required", score:5.3, sev:'Medium', R:12, band:'High', kev:null, epss:null, expl:'public poc', auto:'no', ti:'partial', crit:4, exposed:'no', detected:'2026-12-05', measure:'configuration'},
+// N-02 on DC-01 (criticality 5): TLS 1.0 / 1.1 accepted; risk after Lesson 3 = 2 x 4 = 8. Context +1 (Example 3).
+{id:'N-02', asset:'DC-01', what:"TLS 1.0 / 1.1 accepted", score:4.3, sev:'Medium', R:8, band:'Medium', kev:null, epss:null, expl:'none', auto:'no', ti:'partial', crit:5, exposed:'no', detected:'2026-12-05', measure:'configuration'},
+// N-03 on DB-01 (criticality 5): TCP timestamps; risk after Lesson 3 = 2 x 1 = 2. Context +1 (Example 3).
+{id:'N-03', asset:'DB-01', what:"TCP timestamps", score:2.6, sev:'Low', R:2, band:'Low', kev:null, epss:null, expl:'none', auto:'no', ti:'partial', crit:5, exposed:'no', detected:'2026-12-05', measure:'accept'},
+// N-04 on NAS-01 (criticality 4): TCP timestamps; risk after Lesson 3 = 2 x 1 = 2. Context +1 (Example 3).
+{id:'N-04', asset:'NAS-01', what:"TCP timestamps", score:2.6, sev:'Low', R:2, band:'Low', kev:null, epss:null, expl:'none', auto:'no', ti:'partial', crit:4, exposed:'no', detected:'2026-12-05', measure:'accept'},
+];
+// CISA SSVC decision table v2.0.3 (CERT/CC SSVC repository): exploitation, automatable, technical impact, mission and well-being, level.
+const CISA = [
+  'none,no,partial,low,track', 'none,no,partial,medium,track', 'none,no,partial,high,track', 'none,no,total,low,track', 'none,no,total,medium,track', 'none,no,total,high,track*',
+  'none,yes,partial,low,track', 'none,yes,partial,medium,track', 'none,yes,partial,high,attend', 'none,yes,total,low,track', 'none,yes,total,medium,track', 'none,yes,total,high,attend',
+  'public poc,no,partial,low,track', 'public poc,no,partial,medium,track', 'public poc,no,partial,high,track*', 'public poc,no,total,low,track', 'public poc,no,total,medium,track*', 'public poc,no,total,high,attend',
+  'public poc,yes,partial,low,track', 'public poc,yes,partial,medium,track', 'public poc,yes,partial,high,attend', 'public poc,yes,total,low,track', 'public poc,yes,total,medium,track*', 'public poc,yes,total,high,attend',
+  'active,no,partial,low,track', 'active,no,partial,medium,track', 'active,no,partial,high,attend', 'active,no,total,low,track', 'active,no,total,medium,attend', 'active,no,total,high,act',
+  'active,yes,partial,low,attend', 'active,yes,partial,medium,attend', 'active,yes,partial,high,act', 'active,yes,total,low,attend', 'active,yes,total,medium,act', 'active,yes,total,high,act'
+];
+// CISA BOD 26-04 decision table v1.0.0: in KEV, publicly exposed, automatable, technical impact, federal timeline (shown for comparison only).
+const BOD = [
+  'no,no,no,partial,fix on system upgrade', 'yes,no,no,partial,14 days', 'no,yes,no,partial,60 days', 'no,no,yes,partial,60 days',
+  'no,no,no,total,fix on system upgrade', 'yes,yes,no,partial,14 days', 'yes,no,yes,partial,14 days', 'no,yes,yes,partial,14 days',
+  'yes,no,no,total,14 days', 'no,yes,no,total,14 days', 'no,no,yes,total,60 days', 'yes,yes,yes,partial,3 days',
+  'yes,yes,no,total,3 days & forensic investigation', 'yes,no,yes,total,3 days & forensic investigation', 'no,yes,yes,total,3 days', 'yes,yes,yes,total,3 days & forensic investigation'
+];
+// The values of each decision point, in the order they are drawn.
+const COLUMNS = [['Exploitation', ['none', 'public poc', 'active']], ['Automatable', ['no', 'yes']], ['Technical impact', ['partial', 'total']], ['Mission & well-being', ['low', 'medium', 'high']], ['CISA level', ['track', 'track*', 'attend', 'act']]];
+// The colour of each CISA level.
+const LEVEL_COLOR = {'track': '#4a7fb5', 'track*': '#d8b100', 'attend': '#ec7014', 'act': '#9e1b1b'};
+// The program state: list of steps, index of the next step, timer of the automatic run, plan rows produced so far.
+let steps = [], cur = 0, timer = null, plan = [];
+
+// Mission and well-being from the criticality of the asset: 5 = high, 3-4 = medium, 1-2 = low.
+function mission(crit) {
+  // Return the SSVC value.
+  return crit >= 5 ? 'high' : crit >= 3 ? 'medium' : 'low';
+}
+// Find the CISA level for the four values (exact match on the first four fields of a row).
+function cisaLevel(e, a, t, m) {
+  // Build the key "e,a,t,m," and find the row that starts with it.
+  const row = CISA.find(r => r.startsWith([e, a, t, m].join(',') + ','));
+  // The level is the fifth field of the row.
+  return row.split(',')[4];
+}
+// Find the BOD 26-04 timeline for the four values of that table.
+function bodTimeline(kev, exposed, auto, ti) {
+  // Build the key and find the matching row.
+  const row = BOD.find(r => r.startsWith([kev, exposed, auto, ti].join(',') + ','));
+  // The timeline is the fifth field.
+  return row.split(',')[4];
+}
+// AmberLoon's priority: act or risk >= 20 -> P1; attend or risk >= 15 -> P2; track* or risk >= 10 -> P3; otherwise P4.
+function priority(level, R) {
+  // First rule that applies wins.
+  if (level === 'act' || R >= 20) return 'P1';
+  // Second rule.
+  if (level === 'attend' || R >= 15) return 'P2';
+  // Third rule.
+  if (level === 'track*' || R >= 10) return 'P3';
+  // Everything else waits for the normal cycle.
+  return 'P4';
+}
+// Due date: detection date + 7 days for a KEV entry, otherwise the days of the severity band.
+function dueDate(f) {
+  // Number of days allowed by the policy.
+  const days = f.kev ? POLICY.KEV : POLICY[f.sev];
+  // Start from the detection date.
+  const d = new Date(f.detected + 'T00:00:00Z');
+  // Add the days (getUTCDate/setUTCDate move the calendar day).
+  d.setUTCDate(d.getUTCDate() + days);
+  // Return the date and the rule that produced it.
+  return [d, f.kev ? 'KEV: 7 days' : f.sev + ': ' + days + ' days'];
+}
+// Write a date as YYYY-MM-DD.
+function iso(d) {
+  // toISOString gives "2026-12-08T00:00:00.000Z"; keep the first 10 characters.
+  return d.toISOString().slice(0, 10);
+}
+// Build the list of steps: three per finding, then the summary and the list of tonight's items.
+function buildSteps() {
+  // Start from an empty list.
+  steps = [];
+  // For each finding: evidence, decision path, plan row.
+  FINDINGS.forEach(f => { steps.push({k: 'TI', f}); steps.push({k: 'TREE', f}); steps.push({k: 'PLAN', f}); });
+  // One summary step.
+  steps.push({k: 'SUMMARY'});
+  // One step for the items due today.
+  steps.push({k: 'TONIGHT'});
+}
+// Add one line to the execution window and mark it as the current one.
+function log(text) {
+  // The window element.
+  const box = document.getElementById('log');
+  // Remove the highlight from the previous current line.
+  box.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+  // Create the new line.
+  const line = document.createElement('div');
+  // Fill it with the step number and the text.
+  line.textContent = String(cur + 1).padStart(2, '0') + '  ' + text;
+  // Highlight it.
+  line.className = 'now';
+  // Add it at the end of the window.
+  box.appendChild(line);
+  // Scroll so that the new line is visible.
+  box.scrollTop = box.scrollHeight;
+}
+// Draw the decision path: one column per decision point, chosen values highlighted.
+function drawTree(sel, level) {
+  // The SVG element and its namespace.
+  const svg = document.getElementById('tree'), NS = 'http://www.w3.org/2000/svg';
+  // Clear the previous drawing.
+  svg.innerHTML = '';
+  // Helper: create an SVG element with attributes and add it to the drawing.
+  const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  // Remember the centre of the chosen box of each column, to draw the connecting line.
+  const centres = [];
+  // Draw the five columns.
+  COLUMNS.forEach(([name, values], c) => {
+    // Horizontal position of the column.
+    const x = 10 + c * 150;
+    // Column title.
+    el('text', {x: x + 65, y: 20, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#0A5F5E'}).textContent = name;
+    // One box per value.
+    values.forEach((v, i) => {
+      // Vertical position of the box.
+      const y = 34 + i * 62;
+      // The value is chosen when it equals the value of the finding (or the level, for the last column).
+      const chosen = sel && (c < 4 ? sel[c] === v : level === v);
+      // Fill colour: level colour for the decision, teal for a chosen value, white otherwise.
+      const fill = chosen ? (c === 4 ? LEVEL_COLOR[v] : '#0E7C7B') : '#fff';
+      // The box.
+      el('rect', {x, y, width: 130, height: 44, rx: 8, fill, stroke: chosen ? fill : '#cfc8bf', 'stroke-width': 1.5});
+      // The label of the box.
+      el('text', {x: x + 65, y: y + 27, 'text-anchor': 'middle', 'font-size': 13, fill: chosen ? '#fff' : '#1C1917'}).textContent = v;
+      // Keep the centre of the chosen box.
+      if (chosen) centres.push([x + 65, y + 22]);
+    });
+  });
+  // Connect the chosen boxes from left to right.
+  for (let i = 0; i + 1 < centres.length; i++) {
+    // A line behind the boxes would be hidden, so draw it as a short arrow between box edges.
+    el('line', {x1: centres[i][0] + 65, y1: centres[i][1], x2: centres[i + 1][0] - 65, y2: centres[i + 1][1], stroke: '#B5440C', 'stroke-width': 2.5});
+  }
+}
+// Draw the timeline of the plan: four lanes (P1 to P4), one dot per finding at its due date.
+function drawPlan() {
+  // The SVG element and its namespace.
+  const svg = document.getElementById('plan'), NS = 'http://www.w3.org/2000/svg';
+  // Clear the drawing.
+  svg.innerHTML = '';
+  // Helper to create elements.
+  const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  // The time axis goes from Dec. 1, 2026 to Mar. 10, 2027; later dates are drawn at the right edge.
+  const t0 = Date.UTC(2026, 11, 1), t1 = Date.UTC(2027, 2, 10), X0 = 70, X1 = 650;
+  // Convert a date into an x position (later dates are clamped to the right edge).
+  const xOf = d => X0 + Math.min(1, (d.getTime() - t0) / (t1 - t0)) * (X1 - X0);
+  // Draw the four lanes with their labels.
+  ['P1', 'P2', 'P3', 'P4'].forEach((p, i) => {
+    // Lane background.
+    el('rect', {x: X0, y: 20 + i * 64, width: 760 - X0 - 6, height: 58, fill: i % 2 ? '#fff' : '#f6f2ec'});
+    // Lane label.
+    el('text', {x: 12, y: 53 + i * 64, 'font-size': 13, 'font-weight': 700, fill: '#0A5F5E'}).textContent = p;
+  });
+  // Month marks on the axis.
+  [[2026, 11, 1, 'Dec 1'], [2027, 0, 1, 'Jan 1'], [2027, 1, 1, 'Feb 1'], [2027, 2, 1, 'Mar 1']].forEach(([y, m, d, t]) => {
+    // Position of the mark.
+    const x = xOf(new Date(Date.UTC(y, m, d)));
+    // Vertical grid line.
+    el('line', {x1: x, y1: 18, x2: x, y2: 276, stroke: '#e7e2d8'});
+    // Month label.
+    el('text', {x, y: 292, 'text-anchor': 'middle', 'font-size': 11, fill: '#6B6560'}).textContent = t;
+  });
+  // The "today" line.
+  const xt = xOf(TODAY);
+  // Draw it in rust.
+  el('line', {x1: xt, y1: 14, x2: xt, y2: 276, stroke: '#B5440C', 'stroke-width': 2, 'stroke-dasharray': '4 3'});
+  // Label it.
+  el('text', {x: xt + 4, y: 14, 'font-size': 11, fill: '#B5440C'}).textContent = 'today, Dec 8';
+  // For each lane, remember the last x position used in each of four text rows, to avoid overlapping labels.
+  const rowsEnd = {};
+  // Draw the dots of the plan, earliest due date first.
+  [...plan].sort((a, b) => a.due - b.due).forEach(p => {
+    // Lane index from the priority (P1 -> 0 ... P4 -> 3).
+    const lane = Number(p.P[1]) - 1;
+    // x position from the due date (dates after Mar. 10 are drawn at the right edge).
+    const x = xOf(p.due);
+    // The four text rows of this lane; start with "free from the far left".
+    const ends = rowsEnd[lane] = rowsEnd[lane] || [-99, -99, -99, -99];
+    // Take the first row whose last label ends before this dot; otherwise the least used row.
+    let k = ends.findIndex(e => e < x - 6); if (k < 0) k = ends.indexOf(Math.min(...ends));
+    // Remember where this label ends (dot + about 46 pixels of text).
+    ends[k] = x + 46;
+    // y position of the row inside the lane.
+    const y = 29 + lane * 64 + k * 13;
+    // A black ring when the due date is today or earlier.
+    const late = p.due <= TODAY;
+    // The dot, coloured by risk band.
+    el('circle', {cx: x, cy: y, r: 5, fill: {Critical: '#9e1b1b', High: '#ec7014', Medium: '#d8b100', Low: '#4a7fb5'}[p.band], stroke: late ? '#1C1917' : '#fff', 'stroke-width': late ? 3 : 1});
+    // The identifier next to the dot; dates beyond the axis show their real date.
+    el('text', {x: x + 8, y: y + 4, 'font-size': 10.5, fill: '#1C1917'}).textContent = p.id + (p.due.getTime() > t1 ? ' (' + iso(p.due).slice(5) + ')' : '');
+  });
+}
+// Execute one step and describe it in the execution window.
+function doStep(s) {
+  // The finding of the step (undefined for the last two steps).
+  const f = s.f;
+  // Evidence step: KEV, EPSS and SSVC exploitation value.
+  if (s.k === 'TI') {
+    // KEV text: date added, or "not listed".
+    const kev = f.kev ? 'KEV since ' + f.kev : 'not in KEV (catalog 2026.12.07)';
+    // EPSS text: probability, percentile and date, or "no CVE".
+    const epss = f.epss ? 'EPSS ' + f.epss[0].toFixed(5) + ' (percentile ' + f.epss[1].toFixed(3) + ', ' + f.epss[2] + ')' : 'no CVE, no EPSS';
+    // Write the line.
+    log('TI     | ' + f.id + ' ' + f.asset + ' | ' + kev + ' | ' + epss + ' | exploitation: ' + f.expl);
+    // Clear the tree while the evidence is read.
+    drawTree(null, null);
+  // Decision step: walk the four decision points.
+  } else if (s.k === 'TREE') {
+    // Mission and well-being from the criticality.
+    const m = mission(f.crit);
+    // CISA level from the table.
+    const level = cisaLevel(f.expl, f.auto, f.ti, m);
+    // Keep it on the finding for the next step.
+    f.level = level;
+    // Draw the path.
+    drawTree([f.expl, f.auto, f.ti, m], level);
+    // Write the line.
+    log('TREE   | ' + f.id + ' | ' + f.expl + ' -> automatable ' + f.auto + ' -> ' + f.ti + ' -> mission ' + m + ' (criticality ' + f.crit + ') -> ' + level.toUpperCase());
+  // Plan step: priority, due date, federal comparison, measure.
+  } else if (s.k === 'PLAN') {
+    // Priority from the level and the risk.
+    const P = priority(f.level, f.R);
+    // Due date and the rule used.
+    const [due, rule] = dueDate(f);
+    // What BOD 26-04 would require of a federal agency for the same finding.
+    const fed = bodTimeline(f.kev ? 'yes' : 'no', f.exposed, f.auto, f.ti);
+    // Add the row to the plan.
+    plan.push({id: f.id, asset: f.asset, what: f.what, R: f.R, band: f.band, level: f.level, P, due, rule, fed, measure: f.measure});
+    // Redraw the timeline.
+    drawPlan();
+    // Write the line; "DUE TODAY" or "LATE" when the due date has arrived.
+    log('PLAN   | ' + f.id + ' | risk ' + f.R + ' ' + f.band + ' + ' + f.level + ' -> ' + P + ' | due ' + iso(due) + ' (' + rule + ')' + (due < TODAY ? ' LATE' : iso(due) === iso(TODAY) ? ' DUE TODAY' : '') + ' | BOD 26-04: ' + fed + ' | measure: ' + f.measure);
+  // Summary step: count per priority.
+  } else if (s.k === 'SUMMARY') {
+    // Count the rows of each priority.
+    const n = p => plan.filter(r => r.P === p).length;
+    // Write the counts.
+    log('SUMMARY| P1 ' + n('P1') + ' - P2 ' + n('P2') + ' - P3 ' + n('P3') + ' - P4 ' + n('P4') + ' | order of work: P1 to P4, earliest due date first inside a priority');
+  // Last step: the rows due today or earlier.
+  } else {
+    // Keep the rows whose due date is today or earlier.
+    const t = plan.filter(r => r.due <= TODAY).map(r => r.id + ' (' + r.measure + ')').join(', ');
+    // Write them: these need action or a signed exception tonight.
+    log('TONIGHT| due today: ' + t + ' -> act now or record an exception (owner, compensating control, new date)');
+  }
+}
+// Run the next step, or stop at the end.
+function stepOnce() {
+  // At the end: stop the timer and say so.
+  if (cur >= steps.length) { pause(); document.getElementById('status').textContent = 'finished - ' + steps.length + ' steps'; return; }
+  // Execute the current step.
+  doStep(steps[cur]);
+  // Move to the next step.
+  cur++;
+  // Show the progress.
+  document.getElementById('status').textContent = 'step ' + cur + ' / ' + steps.length + (timer ? ' (running)' : ' (paused)');
+}
+// Start the automatic run from the current step.
+function run() {
+  // Do nothing if it already runs.
+  if (timer) return;
+  // Read the chosen speed.
+  const ms = Number(document.getElementById('speed').value);
+  // Execute one step every ms milliseconds.
+  timer = setInterval(stepOnce, ms);
+  // The button now offers to pause.
+  document.getElementById('run').textContent = 'Pause';
+}
+// Stop the automatic run; the next start continues from the same step.
+function pause() {
+  // Stop the timer.
+  clearInterval(timer);
+  // Forget it.
+  timer = null;
+  // The button offers to start again.
+  document.getElementById('run').textContent = 'Start';
+}
+// One button for Start and Pause.
+function toggleRun() {
+  // Pause if running, run otherwise.
+  if (timer) pause(); else run();
+}
+// Go back to the beginning.
+function restart() {
+  // Stop the run.
+  pause();
+  // Back to step 0, empty plan.
+  cur = 0; plan = [];
+  // Empty the execution window.
+  document.getElementById('log').innerHTML = '';
+  // Empty drawings.
+  drawTree(null, null); drawPlan();
+  // Status text.
+  document.getElementById('status').textContent = 'ready - ' + steps.length + ' steps';
+}
+// Copy the complete source of the page to the clipboard.
+function copySource() {
+  // The whole document as text.
+  const src = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  // Modern clipboard interface, with a fallback for pages opened from a file.
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(src).then(() => alert('Copied.')).catch(() => fallbackCopy(src)); } else { fallbackCopy(src); }
+}
+// Fallback copy: a hidden text area and the copy command.
+function fallbackCopy(src) {
+  // Create the text area.
+  const t = document.createElement('textarea');
+  // Put the source in it.
+  t.value = src; document.body.appendChild(t); t.select();
+  // Copy and clean up.
+  try { document.execCommand('copy'); } catch (e) {} t.remove();
+}
+// Export the plan as a CSV file (it is created in the browser and downloaded).
+function exportCSV() {
+  // Without rows, run the steps first.
+  if (!plan.length) { log('EXPORT | run the steps first (Start)'); return; }
+  // Header and one line per row, ordered P1 to P4 and by due date.
+  const rows = [['priority', 'id', 'asset', 'finding', 'risk', 'band', 'cisa_level', 'due', 'rule', 'bod_26_04', 'measure']].concat(
+    // Sort a copy of the plan.
+    [...plan].sort((a, b) => a.P.localeCompare(b.P) || a.due - b.due).map(r => [r.P, r.id, r.asset, r.what, r.R, r.band, r.level, iso(r.due), r.rule, r.fed, r.measure]));
+  // Quote every value and join with commas and line breaks.
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  // A Blob is a file in memory.
+  const blob = new Blob([csv], {type: 'text/csv'});
+  // A temporary link that downloads the Blob.
+  const a = document.createElement('a');
+  // Point the link to the Blob and name the file.
+  a.href = URL.createObjectURL(blob); a.download = 'c05_remediation_plan.csv';
+  // Click it, then release the memory.
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+// Prepare the steps and empty drawings when the page opens.
+buildSteps(); restart();
+</script>
+<!-- End of the page. -->
+</body>
+<!-- End of the document. -->
+</html>
