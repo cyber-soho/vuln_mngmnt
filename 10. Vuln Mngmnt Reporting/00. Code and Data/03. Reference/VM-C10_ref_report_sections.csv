@@ -1,0 +1,9 @@
+#,section,question it answers,main reader
+1,Cover and document control,"Who wrote it, when, which version, for whom, with which label?",everyone
+2,Executive summary,"What is our risk, and what must be decided?",management
+3,Scope and method,"What was examined, when, how, with which tools — and what was not?","auditor, owners"
+4,Results summary,"How many findings, of which risk, in which status, with which trend?","management, auditor"
+5,Detailed findings,"For each finding: what, where, how serious, proof, fix",owners
+6,Remediation plan and status,Who does what by when? What is late?,"owners, management"
+7,Exceptions and risk acceptances,"What will not be fixed on time, why, until when, signed by whom?","management, auditor"
+8,Appendices,"Evidence index, quality check, raw reports, glossary",auditor

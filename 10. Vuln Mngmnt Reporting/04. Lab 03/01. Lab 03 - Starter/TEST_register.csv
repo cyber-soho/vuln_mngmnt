@@ -1,0 +1,4 @@
+id,asset,title,identifier,cvss,cvss_version,severity,kev,risk,risk_band,priority,detected,due,owner,status,fixed,verified,record,evidence,decision
+T-01,SRV01,TEST ROW - fictional finding with a fictional CVE number,CVE-1900-0001,9.8,3.1,Critical,yes,20,Critical,P1,2026-12-12,2026-12-19,Lab owner,Closed - verified,2026-12-20,2026-12-20,,TEST ONLY,
+T-02,WS01,TEST ROW - fictional finding with another fictional CVE number,CVE-1900-0002,5.3,3.1,Medium,no,6,Medium,P4,2026-12-12,2027-03-12,Lab owner,Open,,,,TEST ONLY,
+T-03,FW01,TEST ROW - baseline check without a CVE number,B2,,,Medium,no,5,Medium,P4,2026-12-16,2027-03-16,Lab owner,Open,,,,TEST ONLY,

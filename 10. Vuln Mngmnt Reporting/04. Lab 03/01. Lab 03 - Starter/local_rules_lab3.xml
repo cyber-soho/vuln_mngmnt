@@ -1,0 +1,33 @@
+<!-- local_rules_lab3.xml (version 2.1) - Lab 3 Part 01, alert A1 (420-D05-AB). -->
+<!-- Copy the whole group below into /var/ossec/etc/rules/local_rules.xml on the Wazuh server, then: sudo systemctl restart wazuh-manager -->
+<!-- Custom rules use the numbers 100000 to 120000; the built-in rules are never edited. Keep both rules: each one only matches its own operating system. -->
+<group name="local,lab3,authentication_failed,">
+  <!-- A1 on a Linux SRV01: a failed SSH password logon on the account root. -->
+  <rule id="100100" level="12">
+    <!-- Evaluate only events that already matched built-in rule 5760 (sshd: authentication failed). -->
+    <if_sid>5760</if_sid>
+    <!-- The log message must start with these words: a wrong password for the account root. -->
+    <match>^Failed password for root from</match>
+    <!-- Text shown on the dashboard. -->
+    <description>Lab 3 A1 - failed SSH password logon on the privileged account root</description>
+    <!-- MITRE ATT&CK technique of this event. -->
+    <mitre>
+      <!-- T1110.001 = Brute Force: Password Guessing. -->
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+  <!-- A1 on a Windows SRV01: a failed logon (event 4625) on the built-in administrator account. -->
+  <rule id="100101" level="12">
+    <!-- Evaluate only events that already matched built-in rule 60122 (Logon Failure - Unknown user or bad password). -->
+    <if_sid>60122</if_sid>
+    <!-- The account that was tried: Administrator (English system) or Administrateur (French system). -->
+    <field name="win.eventdata.targetUserName">^Administrator$|^Administrateur$</field>
+    <!-- Text shown on the dashboard. -->
+    <description>Lab 3 A1 - failed Windows logon on the built-in administrator account</description>
+    <!-- MITRE ATT&CK technique of this event. -->
+    <mitre>
+      <!-- T1110.001 = Brute Force: Password Guessing. -->
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+</group>

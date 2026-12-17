@@ -1,0 +1,29 @@
+{
+ "title": "TEST FILE in the format of the CISA KEV feed - NOT CISA data - every entry is fictional",
+ "catalogVersion": "TEST",
+ "dateReleased": "2026-12-16T00:00:00.000Z",
+ "count": 3,
+ "vulnerabilities": [
+  {
+   "cveID": "CVE-1900-0001",
+   "vendorProject": "ExampleVendor",
+   "product": "Example Server",
+   "vulnerabilityName": "TEST ENTRY - fictional vulnerability that is in TEST_register.csv",
+   "dateAdded": "2026-12-10"
+  },
+  {
+   "cveID": "CVE-1900-0003",
+   "vendorProject": "ExampleVendor",
+   "product": "Example Windows Tool",
+   "vulnerabilityName": "TEST ENTRY - fictional new entry that names a watched product",
+   "dateAdded": "2026-12-14"
+  },
+  {
+   "cveID": "CVE-1900-0004",
+   "vendorProject": "OtherVendor",
+   "product": "Other Product",
+   "vulnerabilityName": "TEST ENTRY - fictional entry that matches nothing",
+   "dateAdded": "2026-12-14"
+  }
+ ]
+}

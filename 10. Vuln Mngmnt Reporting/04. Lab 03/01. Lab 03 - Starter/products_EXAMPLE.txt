@@ -1,0 +1,6 @@
+# products.txt - one product name per line, as the vendor or product appears in the KEV catalog.
+# Replace these examples with the products of YOUR FW01, WS01 and SRV01 (operating systems, firewall, main services).
+windows
+linux kernel
+openssh
+pfsense

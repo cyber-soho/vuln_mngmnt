@@ -1,0 +1,9 @@
+owner,id,asset,next_action,due,priority,status
+Cloud account owner,F-12,CLOUD-S3,Apply the fix,2027-01-04,P1,Open
+IT administrator,N-02,DC-01,Apply in the approved window then verify,2027-03-05,P4,Scheduled
+IT administrator,N-06,FW-01,Get the vendor answer then confirm or close,-,-,Unconfirmed
+IT technician,F-10,WH-PC-01/02,Keep the control in place and replace before the end date,2026-12-08,P2,Exception
+IT technician,F-11,WS-01/02/03,Verify with an independent check,2026-12-12,P2,Fixed - not verified
+IT technician,F-08,NAS-01,Apply in the approved window then verify,2027-03-05,P3,Scheduled
+Web developer,F-03,WEB-01,Deploy the permanent fix,2026-12-20,P1,Mitigated
+Web developer,F-04,WEB-01,Apply the fix,2027-03-05,P2,Open

@@ -1,0 +1,33 @@
+<!-- agent_ossec_lab3.xml (version 2.1) - Lab 3 Part 01, alert A3 (420-D05-AB): file integrity monitoring in real time on SRV01. -->
+<!-- Copy ONE block, the one of the operating system of SRV01, inside <ossec_config> of the agent configuration file, then restart the agent. -->
+
+<!-- BLOCK FOR A LINUX SRV01: file /var/ossec/etc/ossec.conf, then: sudo systemctl restart wazuh-agent -->
+<ossec_config>
+  <!-- File integrity monitoring section of the agent. -->
+  <syscheck>
+    <!-- Watch the SSH configuration: realtime = alert at once instead of the 12-hour scan; report_changes = show the changed lines. -->
+    <directories realtime="yes" check_all="yes" report_changes="yes">/etc/ssh</directories>
+  </syscheck>
+</ossec_config>
+
+<!-- BLOCK FOR A WINDOWS SRV01: file C:\Program Files (x86)\ossec-agent\ossec.conf, then in PowerShell as administrator: Restart-Service -Name wazuh -->
+<!-- Before the restart, create the folder and one file: mkdir C:\Lab3\watch ; "version 1" | Out-File C:\Lab3\watch\hardening_notes.txt -->
+<ossec_config>
+  <!-- File integrity monitoring section of the agent. -->
+  <syscheck>
+    <!-- Watch the folder of the lab in real time; check_all = compare size, owner, dates and checksums. -->
+    <directories realtime="yes" check_all="yes">C:\Lab3\watch</directories>
+  </syscheck>
+</ossec_config>
+
+<!-- OPTIONAL BLOCK, ONLY FOR A LINUX SRV01 ON DEBIAN 12 OR LATER: if /var/log/auth.log did not exist when you installed the agent -->
+<!-- (Debian keeps its logs only in the journal until rsyslog is installed: sudo apt install rsyslog), add this block too, then: sudo systemctl restart wazuh-agent -->
+<ossec_config>
+  <!-- Read the authentication log (SSH logons) that rsyslog writes. -->
+  <localfile>
+    <!-- Lines in the classic syslog format. -->
+    <log_format>syslog</log_format>
+    <!-- The file that alerts A1 and A2 need. -->
+    <location>/var/log/auth.log</location>
+  </localfile>
+</ossec_config>
